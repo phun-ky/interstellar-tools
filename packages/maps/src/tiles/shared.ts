@@ -24,3 +24,20 @@ export const assertTile = (x: number, y: number, z: number) => {
         `${name} must be an integer in [0, ${n}) at zoom ${z}. Received: ${index}`
       );
 };
+
+/**
+ * Width on the ground, in the units of `R`, of a tile at zoom `z`, at the
+ * latitude of the middle of tile rows `top` to `bottom` on the Web Mercator
+ * map: 2πR cos φ / 2^z.
+ */
+export const tileWidthOnGround = (
+  top: number,
+  bottom: number,
+  z: number,
+  R: number
+) => {
+  const n = 2 ** z;
+  const middle = Math.atan(Math.sinh(Math.PI * (1 - (top + bottom + 1) / n)));
+
+  return (2 * Math.PI * R * Math.cos(middle)) / n;
+};

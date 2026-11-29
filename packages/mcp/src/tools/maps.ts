@@ -1,4 +1,5 @@
 import {
+  cellToMap,
   equirectangular,
   fromQuadkey,
   groundSampleDistance,
@@ -15,6 +16,7 @@ import {
   lambertAzimuthalEqualArea,
   lambertReflectance,
   lommelSeeligerReflectance,
+  mapToCell,
   mercator,
   mollweide,
   orthographic,
@@ -24,6 +26,7 @@ import {
   swathWidth,
   tileAt,
   tileBounds,
+  tileGeoTransform,
   tipOverAngle
 } from '@interstellar-tools/maps';
 import type { Radians } from '@interstellar-tools/types';
@@ -138,6 +141,11 @@ const tileOutput = {
   z: z.number(),
   quadkey: z.string()
 };
+// Tiles are 256 or 512 pixels; 4096 leaves room for any other
+const MAX_TILE_SIZE_PX = 4096;
+const tileSizeInput = z.number().int().min(1).max(MAX_TILE_SIZE_PX).optional();
+// The map's top and bottom edge, ±85.0511°
+const MAP_LIMIT = Math.atan(Math.sinh(Math.PI));
 
 export const registerMapTools = (server: McpServer) => {
   server.registerTool(
@@ -219,7 +227,7 @@ export const registerMapTools = (server: McpServer) => {
     {
       title: 'Find the web map tile of a point',
       description:
-        'The web map tile (XYZ scheme of OpenStreetMap and most web maps, spherical Mercator) that holds a latitude and longitude at a zoom level, and its quadkey (Bing Maps naming). x counts columns east from 180° W, y counts rows south from the top edge at about 85.05° N; both run from 0 to 2^zoom − 1. Latitudes beyond ±85.05° go to the top or bottom row. Works for any body: the scheme depends only on angles. For TMS, which counts rows from the bottom, use 2^zoom − 1 − y.',
+        'The web map tile (XYZ scheme of OpenStreetMap and most web maps, spherical Mercator) that holds a latitude and longitude at a zoom level, and its quadkey (Bing Maps naming). x counts columns east from 180° W, y counts rows south from the top edge at about 85.05° N; both run from 0 to 2^zoom − 1. Latitudes beyond ±85.05° go to the top or bottom row. Works for any body: the scheme depends only on angles. For TMS, which counts rows from the bottom, use 2^zoom − 1 − y. Given tile_size_px, it also gives the point’s pixel_row and pixel_column in the tile’s image, fractional: whole numbers are pixels’ centres, so round both for the pixel, such as a cell of an elevation tile. That needs a latitude within ±85.0511°, the map’s edge.',
       inputSchema: {
         latitude: angleSchema.describe(
           'Latitude of the point, north positive, in [-90°, 90°].'
@@ -234,19 +242,48 @@ export const registerMapTools = (server: McpServer) => {
           .max(MAX_ZOOM)
           .describe(
             `Zoom level, an integer in [0, ${MAX_ZOOM}]: 2^zoom × 2^zoom tiles cover the map.`
-          )
+          ),
+        tile_size_px: tileSizeInput.describe(
+          `Width and height of the tile’s image in pixels, usually 256 or 512 (at most ${MAX_TILE_SIZE_PX}), to find the point’s pixel in it.`
+        )
       },
-      outputSchema: tileOutput,
+      outputSchema: {
+        ...tileOutput,
+        pixel_row: z.number().optional(),
+        pixel_column: z.number().optional()
+      },
       annotations: PURE_TOOL
     },
-    ({ latitude, longitude, zoom }) => {
-      const { x, y, z } = tileAt(
-        toRadians(latitude),
-        toRadians(longitude),
-        zoom
+    ({ latitude, longitude, zoom, tile_size_px }) => {
+      const phi = toRadians(latitude);
+      const lambda = toRadians(longitude);
+      const { x, y, z } = tileAt(phi, lambda, zoom);
+
+      if (tile_size_px === undefined)
+        return result({ x, y, z, quadkey: quadkey(x, y, z) });
+
+      if (Math.abs(phi) > MAP_LIMIT)
+        throw new RangeError(
+          `A pixel needs a latitude within ±85.0511°, the map’s edge. Received: ${latitude.value} ${latitude.unit}`
+        );
+
+      const across = 2 ** z * tile_size_px;
+      const pixel = mapToCell(
+        tileGeoTransform({ x, y, z }, tile_size_px, tile_size_px, 1),
+        mercator(phi, lambda, 1)
       );
 
-      return result({ x, y, z, quadkey: quadkey(x, y, z) });
+      return result({
+        x,
+        y,
+        z,
+        quadkey: quadkey(x, y, z),
+        pixel_row: pixel.row,
+        // tileAt puts 180° at the west edge of column 0, mercator at the map's
+        // east edge: a whole map's width further on
+        pixel_column:
+          pixel.column > tile_size_px ? pixel.column - across : pixel.column
+      });
     }
   );
 
@@ -255,7 +292,7 @@ export const registerMapTools = (server: McpServer) => {
     {
       title: 'Describe a web map tile',
       description:
-        'The edges of a web map tile (XYZ scheme, spherical Mercator) as north and south latitudes and west and east longitudes, with both its x, y, zoom and its quadkey. Give the tile as x, y and z, or as a quadkey, not both. Use it to convert between XYZ and quadkey, or to find the area a tile covers.',
+        'The edges of a web map tile (XYZ scheme, spherical Mercator) as north and south latitudes and west and east longitudes, with both its x, y, zoom and its quadkey. Give the tile as x, y and z, or as a quadkey, not both. Use it to convert between XYZ and quadkey, or to find the area a tile covers. Given pixel_row, pixel_column and tile_size_px, it also gives that pixel’s latitude and longitude: whole numbers are pixels’ centres, ±0.5 their edges.',
       inputSchema: {
         x: z
           .number()
@@ -282,18 +319,55 @@ export const registerMapTools = (server: McpServer) => {
           .optional()
           .describe(
             `Quadkey: one digit 0–3 per zoom level, at most ${MAX_ZOOM}. The empty string is the single tile at zoom 0.`
-          )
+          ),
+        pixel_row: z
+          .number()
+          .finite()
+          .optional()
+          .describe(
+            'Row of a pixel in the tile’s image, from 0 at the top, fractional: in [-0.5, tile_size_px - 0.5].'
+          ),
+        pixel_column: z
+          .number()
+          .finite()
+          .optional()
+          .describe(
+            'Column of a pixel in the tile’s image, from 0 at the left, fractional: in [-0.5, tile_size_px - 0.5].'
+          ),
+        tile_size_px: tileSizeInput.describe(
+          `Width and height of the tile’s image in pixels, usually 256 or 512 (at most ${MAX_TILE_SIZE_PX}).`
+        )
       },
       outputSchema: {
         ...tileOutput,
         north: angleOutputSchema,
         south: angleOutputSchema,
         west: angleOutputSchema,
-        east: angleOutputSchema
+        east: angleOutputSchema,
+        pixel_latitude: angleOutputSchema.optional(),
+        pixel_longitude: angleOutputSchema.optional()
       },
       annotations: PURE_TOOL
     },
-    ({ x, y, z, quadkey: key }) => {
+    ({ x, y, z, quadkey: key, pixel_row, pixel_column, tile_size_px }) => {
+      const pixelInputs = [pixel_row, pixel_column, tile_size_px].filter(
+        (v) => v !== undefined
+      ).length;
+
+      if (pixelInputs !== 0 && pixelInputs !== 3)
+        throw new Error(
+          'Give pixel_row, pixel_column and tile_size_px together, or none.'
+        );
+
+      for (const [name, v] of [
+        ['pixel_row', pixel_row],
+        ['pixel_column', pixel_column]
+      ] as const)
+        if (v !== undefined && (v < -0.5 || v > tile_size_px! - 0.5))
+          throw new RangeError(
+            `${name} must be in [-0.5, ${tile_size_px! - 0.5}]. Received: ${v}`
+          );
+
       const xyz = [x, y, z].filter((v) => v !== undefined).length;
 
       if ((key === undefined) === (xyz === 0) || (xyz > 0 && xyz < 3))
@@ -302,6 +376,14 @@ export const registerMapTools = (server: McpServer) => {
       const tile =
         key === undefined ? { x: x!, y: y!, z: z! } : fromQuadkey(key);
       const { north, south, west, east } = tileBounds(tile.x, tile.y, tile.z);
+      const pixel =
+        tile_size_px === undefined
+          ? undefined
+          : cellToMap(tileGeoTransform(tile, tile_size_px, tile_size_px, 1), {
+              row: pixel_row!,
+              column: pixel_column!
+            });
+      const at = pixel && inverseMercator(pixel.x, pixel.y, 1);
 
       return result({
         ...tile,
@@ -309,7 +391,11 @@ export const registerMapTools = (server: McpServer) => {
         north: angleOutput(north),
         south: angleOutput(south),
         west: angleOutput(west),
-        east: angleOutput(east)
+        east: angleOutput(east),
+        ...(at && {
+          pixel_latitude: angleOutput(at.phi),
+          pixel_longitude: angleOutput(at.lambda)
+        })
       });
     }
   );

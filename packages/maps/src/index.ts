@@ -45,6 +45,14 @@ export * from './terrain/flow-accumulation.js';
 
 export * from './terrain/topographic-wetness-index.js';
 
+export * from './terrain/contours.js';
+
+export * from './terrain/join-segments.js';
+
+export * from './terrain/contour-levels.js';
+
+export * from './terrain/geotransform.js';
+
 // projections
 
 export * from './projections/coordinates.js';
@@ -72,3 +80,9 @@ export * from './tiles/tile-at.js';
 export * from './tiles/tile-bounds.js';
 
 export * from './tiles/quadkey.js';
+
+export * from './tiles/elevation-tile.js';
+
+export * from './tiles/tile-geotransform.js';
+
+export * from './tiles/stitch-tiles.js';

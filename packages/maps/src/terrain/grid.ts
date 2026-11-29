@@ -32,6 +32,20 @@ export interface GridInterface {
 export type ElevationGridInterface = GridInterface;
 
 /**
+ * A position on a {@link GridInterface}, in **grid coordinates**: fractional `row` and `column`, with whole numbers at the cells' centres.
+ *
+ * Multiply by the grid's `cellSize` for metres on the ground: `column × cellSize.x` east and `row × cellSize.y` south of the north-west cell's centre. {@link cellToMap} places it on a map.
+ *
+ * @group Terrain
+ */
+export interface GridPositionInterface {
+  /** Row, from 0 at the north, fractional. */
+  row: number;
+  /** Column, from 0 at the west, fractional. */
+  column: number;
+}
+
+/**
  * Create a **raster grid**, such as an elevation model, checking that its parts fit together.
  *
  * The values are kept as given, not copied: a `Float64Array` stays one, and changing it later changes the grid. An infinite value put in later is rejected when the terrain functions read it.

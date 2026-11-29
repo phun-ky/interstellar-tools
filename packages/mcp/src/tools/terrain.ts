@@ -1,6 +1,8 @@
 import {
   aspectAt,
   aspectGrid,
+  contourLevels,
+  contours,
   createGrid,
   curvatureAt,
   curvatureGrid,
@@ -10,6 +12,7 @@ import {
   gridValueAt,
   hillshadeAt,
   hillshadeGrid,
+  joinSegments,
   safeLandingGrid,
   slopeAt,
   slopeGrid,
@@ -41,6 +44,9 @@ const MAX_SIDE = 32;
 const MAX_LENGTH_M = 1e6;
 // Finer than any DEM, and large enough that the maths can't underflow
 const MIN_CELL_M = 1e-3;
+// Each level of a 32 × 32 grid can run to a couple of thousand points: 20
+// keeps a reply within an agent's context
+const MAX_CONTOUR_LEVELS = 20;
 const gridInput = {
   elevation_m: z
     .array(z.array(z.number().finite().nullable()).min(3).max(MAX_SIDE))
@@ -344,6 +350,91 @@ export const registerTerrainTools = (server: McpServer) => {
         layer,
         unit,
         ...layerOutput(compute(toGrid(input), sun), scale, summary)
+      });
+    }
+  );
+
+  server.registerTool(
+    'contour_lines',
+    {
+      title: 'Contour lines of an elevation grid',
+      description: `Contour lines, the lines of equal height of a topographic map, through an elevation grid (DEM, up to ${MAX_SIDE} × ${MAX_SIDE}), by marching squares. Give interval_m (and optionally base_m) for every base + k × interval between the grid’s lowest and highest heights, or levels_m for chosen heights; at most ${MAX_CONTOUR_LEVELS} levels. Each line is a list of [row, column] points in grid coordinates, fractional, rounded to 0.001 of a cell: whole numbers are cells’ centres, row 0 the northernmost; multiply by the cell size for metres. A closed line, such as a ring round a hill, ends on its first point; an open one stops at the grid’s edge or at missing cells. Lines run between the centres of the outer cells, not to the grid’s edge. A height exactly at a level counts as above it.`,
+      inputSchema: {
+        ...gridInput,
+        interval_m: z
+          .number()
+          .positive()
+          .max(MAX_LENGTH_M)
+          .optional()
+          .describe(
+            'Height between contours, in metres: a level at every base_m + k × interval_m between the lowest and highest heights.'
+          ),
+        base_m: z
+          .number()
+          .min(-MAX_LENGTH_M)
+          .max(MAX_LENGTH_M)
+          .optional()
+          .describe(
+            'A height the contours pass through, with interval_m, in metres. Defaults to 0, sea level.'
+          ),
+        levels_m: z
+          .array(z.number().min(-MAX_LENGTH_M).max(MAX_LENGTH_M))
+          .min(1)
+          .max(MAX_CONTOUR_LEVELS)
+          .optional()
+          .describe('The heights to trace, in metres, instead of interval_m.')
+      },
+      outputSchema: {
+        contours: z.array(
+          z.object({
+            level_m: z.number(),
+            lines: z.array(
+              z.object({
+                closed: z.boolean(),
+                points: z.array(z.tuple([z.number(), z.number()]))
+              })
+            )
+          })
+        ),
+        line_count: z.number()
+      },
+      annotations: PURE_TOOL
+    },
+    ({ interval_m, base_m, levels_m, ...input }) => {
+      if ((interval_m === undefined) === (levels_m === undefined))
+        throw new Error('Give either interval_m or levels_m.');
+
+      if (base_m !== undefined && interval_m === undefined)
+        throw new Error('base_m goes with interval_m, not levels_m.');
+
+      const grid = toGrid(input);
+      const levels = levels_m ?? contourLevels(grid, interval_m!, base_m);
+
+      if (levels.length > MAX_CONTOUR_LEVELS)
+        throw new RangeError(
+          `interval_m ${interval_m} gives ${levels.length} levels, more than ${MAX_CONTOUR_LEVELS}: use a larger interval.`
+        );
+
+      const round = (x: number) => Math.round(x * 1000) / 1000;
+      const out = contours(grid, levels).map(({ level, segments }) => ({
+        level_m: level,
+        lines: joinSegments(segments).map((line) => {
+          const first = line[0]!;
+          const last = line[line.length - 1]!;
+
+          return {
+            closed: first.row === last.row && first.column === last.column,
+            points: line.map(
+              ({ row, column }) =>
+                [round(row), round(column)] as [number, number]
+            )
+          };
+        })
+      }));
+
+      return gridResult({
+        contours: out,
+        line_count: out.reduce((n, { lines }) => n + lines.length, 0)
       });
     }
   );
