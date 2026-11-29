@@ -43,7 +43,6 @@ import { decodeElevationTile, tileAt } from '@interstellar-tools/maps';
 
 const tile = tileAt(toRad(45.9763), toRad(7.6586), 12);
 // { x: 2135, y: 1457, z: 12 }
-
 const image = await createImageBitmap(
   await (
     await fetch(
