@@ -108,31 +108,41 @@ export const contours = (
   assertFinite(levels.map((level, i) => [`levels[${i}]`, level] as const));
 
   const { rows, columns, values, noData } = grid;
-  const heightAt = (row: number, column: number) => {
-    const z = values[row * columns + column]!;
+  // Checked once, not once a level: missing cells as NaN
+  const z = Float64Array.from(values, (v) => {
+    assertHeight(v);
 
-    assertHeight(z);
-
-    return z === noData ? NaN : z;
-  };
+    return v === noData ? NaN : v;
+  });
 
   return levels.map((level) => {
     const segments: ContourInterface['segments'] = [];
 
     for (let row = 0; row < rows - 1; row++)
       for (let column = 0; column < columns - 1; column++) {
-        const tl = heightAt(row, column);
-        const tr = heightAt(row, column + 1);
-        const br = heightAt(row + 1, column + 1);
-        const bl = heightAt(row + 1, column);
+        const i = row * columns + column;
+        const tl = z[i]!;
+        const tr = z[i + 1]!;
+        const br = z[i + columns + 1]!;
+        const bl = z[i + columns]!;
 
-        if ([tl, tr, br, bl].some(Number.isNaN)) continue;
+        if (
+          Number.isNaN(tl) ||
+          Number.isNaN(tr) ||
+          Number.isNaN(br) ||
+          Number.isNaN(bl)
+        )
+          continue;
 
         const index =
           (tl >= level ? 8 : 0) |
           (tr >= level ? 4 : 0) |
           (br >= level ? 2 : 0) |
           (bl >= level ? 1 : 0);
+
+        // Most squares are all above or all below: nothing to trace
+        if (index === 0 || index === 15) continue;
+
         const t = (a: number, b: number) => (level - a) / (b - a);
         const edge = (e: number): GridPositionInterface => {
           if (e === 0) return { row, column: column + t(tl, tr) };
