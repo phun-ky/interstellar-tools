@@ -311,10 +311,19 @@ would flow. `flowDirections` sends each cell to its steepest lower neighbour,
 `topographicWetnessIndex` combines that area with the slope: high where water
 collects, in valley floors and hollows.
 
+### Grids from the web, and contour lines
+
+[Elevation tiles](/guide/usage/maps/elevation-tiles) gets a grid like this from
+web map tiles, stitches them, and puts places on it by latitude and longitude.
+[Contour lines](/guide/usage/maps/contours) draws it as a topographic map.
+
 ## Next
 
 - [Geodesy](/guide/usage/equations/geodesy): distances, heights and areas on the
   sphere and the ellipsoid, before you project them.
+- [Elevation tiles](/guide/usage/maps/elevation-tiles) and
+  [contour lines](/guide/usage/maps/contours): real terrain, as a topographic
+  map.
 - The [maps reference](/api/@interstellar-tools/maps/) has every function, with
   its formula, units and limits, and the imaging and landing functions this page
   doesn't cover.
