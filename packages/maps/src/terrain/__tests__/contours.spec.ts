@@ -3,8 +3,12 @@ import fc from 'fast-check';
 import assert from 'node:assert/strict';
 import test, { describe } from 'node:test';
 
-import { contours, type ContourPointInterface } from '../contours.js';
-import { createGrid, type GridInterface } from '../grid.js';
+import { contours } from '../contours.js';
+import {
+  createGrid,
+  type GridInterface,
+  type GridPositionInterface
+} from '../grid.js';
 
 const grid = (
   rows: number,
@@ -13,9 +17,9 @@ const grid = (
   noData?: number
 ): GridInterface =>
   createGrid({ rows, columns, values, cellSize: { x: 10, y: 10 }, noData });
-const key = ({ row, column }: ContourPointInterface) => `${row},${column}`;
+const key = ({ row, column }: GridPositionInterface) => `${row},${column}`;
 /** How many segment ends meet at each point. */
-const ends = (segments: [ContourPointInterface, ContourPointInterface][]) => {
+const ends = (segments: [GridPositionInterface, GridPositionInterface][]) => {
   const count = new Map<string, number>();
 
   for (const point of segments.flat())
@@ -23,7 +27,7 @@ const ends = (segments: [ContourPointInterface, ContourPointInterface][]) => {
 
   return count;
 };
-const sorted = (segments: [ContourPointInterface, ContourPointInterface][]) =>
+const sorted = (segments: [GridPositionInterface, GridPositionInterface][]) =>
   segments.map((s) => s.map(key).sort().join(' ')).sort();
 const HILL = grid(3, 3, [0, 0, 0, 0, 10, 0, 0, 0, 0]);
 

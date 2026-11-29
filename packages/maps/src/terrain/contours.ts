@@ -1,21 +1,7 @@
 import { assertFinite } from '../validate.js';
 
-import type { GridInterface } from './grid.js';
+import type { GridInterface, GridPositionInterface } from './grid.js';
 import { assertGrid, assertHeight } from './window.js';
-
-/**
- * A point on a contour, in **grid coordinates**: fractional `row` and `column`, as {@link GridInterface} counts them.
- *
- * Multiply by the grid's `cellSize` for metres: `x = column × cellSize.x` east and `y = −row × cellSize.y` north of the north-west cell.
- *
- * @group Terrain
- */
-export interface ContourPointInterface {
-  /** Row, from 0 at the north, fractional. */
-  row: number;
-  /** Column, from 0 at the west, fractional. */
-  column: number;
-}
 
 /**
  * The contour line at one height, for {@link contours}: the line segments where the ground crosses `level`.
@@ -26,7 +12,7 @@ export interface ContourInterface {
   /** Height of the contour, in the grid's units (**m** for an elevation grid). */
   level: number;
   /** Line segments, each from one point to another, in no particular order. */
-  segments: [ContourPointInterface, ContourPointInterface][];
+  segments: [GridPositionInterface, GridPositionInterface][];
 }
 
 // Edges of a square of four cells: 0 top, 1 right, 2 bottom, 3 left. The
@@ -78,7 +64,7 @@ const ISOLATE_TOP_RIGHT_AND_BOTTOM_LEFT = [
  *
  * **Units**
  * - Inputs: the grid's values and `levels` in the same units, **m** for an elevation grid.
- * - Output: one {@link ContourInterface} for each level, in the order given, with points in **grid coordinates**: see {@link ContourPointInterface}.
+ * - Output: one {@link ContourInterface} for each level, in the order given, with points in **grid coordinates**: see {@link GridPositionInterface}.
  *
  * ::: info Notes
  *
@@ -148,7 +134,7 @@ export const contours = (
           (br >= level ? 2 : 0) |
           (bl >= level ? 1 : 0);
         const t = (a: number, b: number) => (level - a) / (b - a);
-        const edge = (e: number): ContourPointInterface => {
+        const edge = (e: number): GridPositionInterface => {
           if (e === 0) return { row, column: column + t(tl, tr) };
 
           if (e === 1) return { row: row + t(tr, br), column: column + 1 };
