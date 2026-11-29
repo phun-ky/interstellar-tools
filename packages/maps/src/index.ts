@@ -45,6 +45,8 @@ export * from './terrain/flow-accumulation.js';
 
 export * from './terrain/topographic-wetness-index.js';
 
+export * from './terrain/contours.js';
+
 // projections
 
 export * from './projections/coordinates.js';
