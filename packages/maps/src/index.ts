@@ -74,3 +74,5 @@ export * from './tiles/tile-at.js';
 export * from './tiles/tile-bounds.js';
 
 export * from './tiles/quadkey.js';
+
+export * from './tiles/elevation-tile.js';
