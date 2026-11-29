@@ -1,7 +1,7 @@
 import { createGrid, type ElevationGridInterface } from '../terrain/grid.js';
 import { assertFinite, assertPositive } from '../validate.js';
 
-import { assertTile } from './shared.js';
+import { assertTile, tileWidthOnGround } from './shared.js';
 import type { TileInterface } from './tile.js';
 
 /**
@@ -152,9 +152,7 @@ export const decodeElevationTile = (
         ? NaN
         : decode(data[i * 4]!, data[i * 4 + 1]!, data[i * 4 + 2]!);
 
-  const n = 2 ** z;
-  const middle = Math.atan(Math.sinh(Math.PI * (1 - (2 * y + 1) / n)));
-  const across = (2 * Math.PI * R * Math.cos(middle)) / n;
+  const across = tileWidthOnGround(y, y, z, R);
 
   return createGrid({
     rows: height,

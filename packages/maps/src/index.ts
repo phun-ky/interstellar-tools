@@ -80,3 +80,5 @@ export * from './tiles/quadkey.js';
 export * from './tiles/elevation-tile.js';
 
 export * from './tiles/tile-geotransform.js';
+
+export * from './tiles/stitch-tiles.js';
