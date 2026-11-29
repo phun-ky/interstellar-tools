@@ -236,7 +236,18 @@ export default defineConfig({
                 }
               ]
             },
-            { text: 'Maps', link: '/guide/usage/maps' },
+            {
+              text: 'Maps',
+              link: '/guide/usage/maps',
+              collapsed: false,
+              items: [
+                {
+                  text: 'Elevation tiles',
+                  link: '/guide/usage/maps/elevation-tiles'
+                },
+                { text: 'Contour lines', link: '/guide/usage/maps/contours' }
+              ]
+            },
             {
               text: 'Tracking',
               link: '/guide/usage/tracking',
