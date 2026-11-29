@@ -47,6 +47,8 @@ export * from './terrain/topographic-wetness-index.js';
 
 export * from './terrain/contours.js';
 
+export * from './terrain/join-segments.js';
+
 export * from './terrain/geotransform.js';
 
 // projections
