@@ -65,6 +65,7 @@ describe('tool listing', () => {
       'body_fixed_to_geodetic',
       'camera_ground_resolution',
       'circular_speed',
+      'contour_lines',
       'convert_anomaly',
       'convert_distance',
       'convert_time',
@@ -872,6 +873,113 @@ describe('inverse projection and tile tools', () => {
         JSON.stringify(args)
       );
   });
+
+  // The Matterhorn's summit, and its pixel in its 256-pixel tile at zoom 12,
+  // worked out by hand from the tile's edges
+  const summit = { latitude: deg(45.9763), longitude: deg(7.6586) };
+  const summitPixel = { row: 150.1134955274174, column: 34.78931555559393 };
+
+  test('tile_for_point finds a point’s pixel in its tile', async () => {
+    const res = await call('tile_for_point', {
+      ...summit,
+      zoom: 12,
+      tile_size_px: 256
+    });
+
+    assert.equal(res.structuredContent!.x, 2135);
+    assert.equal(res.structuredContent!.y, 1457);
+    approx(res.structuredContent!.pixel_row, summitPixel.row, 1e-6);
+    approx(res.structuredContent!.pixel_column, summitPixel.column, 1e-6);
+  });
+
+  test('tile_for_point puts 180° at the west edge of column 0', async () => {
+    const res = await call('tile_for_point', {
+      latitude: deg(0),
+      longitude: deg(180),
+      zoom: 3,
+      tile_size_px: 256
+    });
+
+    // The equator is the top edge of row 4 at zoom 3, as tileAt has it
+    assert.equal(res.structuredContent!.x, 0);
+    assert.equal(res.structuredContent!.y, 4);
+    approx(res.structuredContent!.pixel_column, -0.5, 1e-9);
+    approx(res.structuredContent!.pixel_row, -0.5, 1e-9);
+  });
+
+  test('tile_for_point needs a latitude on the map for a pixel', async () => {
+    const res = await call('tile_for_point', {
+      latitude: deg(89),
+      longitude: deg(0),
+      zoom: 3,
+      tile_size_px: 256
+    });
+
+    assert.equal(res.isError, true);
+    assert.match(res.content[0]!.text!, /85\.0511/);
+    // Without a pixel, it goes to the top row as before
+    assert.equal(
+      (
+        await call('tile_for_point', {
+          latitude: deg(89),
+          longitude: deg(0),
+          zoom: 3
+        })
+      ).structuredContent!.y,
+      0
+    );
+  });
+
+  test('tile_info gives a pixel’s latitude and longitude', async () => {
+    const res = await call('tile_info', {
+      x: 2135,
+      y: 1457,
+      z: 12,
+      pixel_row: summitPixel.row,
+      pixel_column: summitPixel.column,
+      tile_size_px: 256
+    });
+
+    approx(res.structuredContent!.pixel_latitude.deg, 45.9763, 1e-9);
+    approx(res.structuredContent!.pixel_longitude.deg, 7.6586, 1e-9);
+
+    // The top-left corner of the top-left pixel is the tile's corner
+    const corner = await call('tile_info', {
+      quadkey: '213',
+      pixel_row: -0.5,
+      pixel_column: -0.5,
+      tile_size_px: 512
+    });
+
+    approx(
+      corner.structuredContent!.pixel_latitude.deg,
+      corner.structuredContent!.north.deg,
+      1e-9
+    );
+    approx(
+      corner.structuredContent!.pixel_longitude.deg,
+      corner.structuredContent!.west.deg,
+      1e-9
+    );
+  });
+
+  test('tile_info rejects part of a pixel, or a pixel off the tile', async () => {
+    const tile = { x: 0, y: 0, z: 0 };
+
+    for (const args of [
+      { ...tile, pixel_row: 0 },
+      { ...tile, pixel_row: 0, pixel_column: 0 },
+      { ...tile, tile_size_px: 256 },
+      { ...tile, pixel_row: 256, pixel_column: 0, tile_size_px: 256 },
+      { ...tile, pixel_row: 0, pixel_column: -0.6, tile_size_px: 256 },
+      { ...tile, pixel_row: 0, pixel_column: 0, tile_size_px: 0 }
+    ])
+      assert.equal(
+        (await call('tile_info', args)).isError,
+        true,
+        JSON.stringify(args)
+      );
+  });
 });
 
 describe('imaging tools', () => {
@@ -1390,6 +1498,103 @@ describe('terrain tools', () => {
         true,
         `${elevation_m.length} × ${elevation_m[1]!.length}`
       );
+  });
+
+  // 5 × 5 cells: a 4 m peak in the middle, falling 2 m a ring to 0 m
+  const peak = {
+    elevation_m: Array.from({ length: 5 }, (_, row) =>
+      Array.from(
+        { length: 5 },
+        (_, column) => 4 - Math.max(Math.abs(row - 2), Math.abs(column - 2)) * 2
+      )
+    ),
+    cell_size_m: 10
+  };
+
+  test('contour_lines rings a peak with closed lines', async () => {
+    const res = await call('contour_lines', {
+      ...peak,
+      interval_m: 2,
+      base_m: 1
+    });
+    const { contours, line_count } = res.structuredContent!;
+
+    assert.deepEqual(
+      contours.map((c: { level_m: number }) => c.level_m),
+      [1, 3]
+    );
+    assert.equal(line_count, 2);
+
+    for (const { lines } of contours) {
+      assert.equal(lines.length, 1);
+      assert.equal(lines[0].closed, true);
+      assert.deepEqual(lines[0].points[0], lines[0].points.at(-1));
+    }
+
+    // The 3 m ring is halfway between the peak and the first ring of cells
+    assert.ok(
+      contours[1].lines[0].points.every(
+        ([row, column]: number[]) =>
+          Math.max(Math.abs(row! - 2), Math.abs(column! - 2)) === 0.5
+      )
+    );
+  });
+
+  test('contour_lines runs an open line across a slope, at given levels', async () => {
+    const res = await call('contour_lines', {
+      ...ramp,
+      levels_m: [0.5, 1.25, 9]
+    });
+    const [half, quarter, none] = res.structuredContent!.contours;
+
+    assert.deepEqual(half.lines, [
+      {
+        closed: false,
+        points:
+          half.lines[0].points[0][0] === 0
+            ? [
+                [0, 0.5],
+                [1, 0.5],
+                [2, 0.5]
+              ]
+            : [
+                [2, 0.5],
+                [1, 0.5],
+                [0, 0.5]
+              ]
+      }
+    ]);
+    assert.equal(quarter.lines[0].points[0][1], 1.25);
+    assert.deepEqual(none, { level_m: 9, lines: [] });
+  });
+
+  test('contour_lines rounds points to 0.001 of a cell', async () => {
+    const res = await call('contour_lines', { ...ramp, levels_m: [1 / 3] });
+
+    assert.equal(
+      res.structuredContent!.contours[0].lines[0].points[0][1],
+      0.333
+    );
+  });
+
+  test('contour_lines needs interval_m or levels_m, and no more than 20 levels', async () => {
+    for (const args of [
+      { ...peak },
+      { ...peak, interval_m: 1, levels_m: [1] },
+      { ...peak, levels_m: [1], base_m: 0 },
+      { ...peak, interval_m: 0 },
+      { ...peak, interval_m: 0.1 },
+      { ...peak, levels_m: Array.from({ length: 21 }, (_, i) => i) }
+    ])
+      assert.equal(
+        (await call('contour_lines', args)).isError,
+        true,
+        JSON.stringify(Object.keys(args))
+      );
+
+    const many = await call('contour_lines', { ...peak, interval_m: 0.1 });
+
+    assert.match(many.content[0]!.text!, /41 levels, more than 20/);
   });
 });
 

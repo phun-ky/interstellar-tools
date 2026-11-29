@@ -98,13 +98,14 @@ returned as `{ "rad": …, "deg": … }`.
 | `body_fixed_to_geodetic`     | Latitude, longitude and height from body-fixed x, y, z              |
 | `project_point`              | Map x and y of a point in one of seven projections                  |
 | `unproject_point`            | Latitude and longitude of a map x and y, in the same projections    |
-| `tile_for_point`             | Web map tile x, y, zoom and quadkey that holds a point              |
-| `tile_info`                  | Edges of a web map tile, and XYZ ↔ quadkey                          |
+| `tile_for_point`             | Web map tile and quadkey that holds a point, and its pixel in it    |
+| `tile_info`                  | Edges of a web map tile, XYZ ↔ quadkey, and where a pixel is        |
 | `camera_ground_resolution`   | Pixel field of view, ground sample distance and swath width         |
 | `illumination_geometry`      | Incidence, emission and phase angles, and surface brightness        |
 | `landing_stability`          | Tip-over angle and whether a lander on a slope stays up             |
 | `terrain_at_cell`            | Slope, aspect, curvature, roughness and hillshade at one DEM cell   |
 | `terrain_layer`              | One terrain quantity, slope to flow accumulation, over a whole DEM  |
+| `contour_lines`              | Contour lines of a DEM, at an interval or at given heights          |
 | `safe_landing_map`           | Safe, unsafe and unknown landing cells of a DEM                     |
 | `satellite_position`         | Point below a satellite, its height and TEME state, from TLE or OMM |
 | `look_angles`                | Azimuth, elevation, range and Doppler shift from a ground observer  |
