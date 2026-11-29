@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.13.0](https://github.com/phun-ky/interstellar-tools/compare/%40interstellar-tools%2Fmaps%400.12.4...%40interstellar-tools%2Fmaps%400.13.0) (2026-11-29)
+
+### Feature
+
+* 🎸 Decode Terrarium and Terrain-RGB elevation tiles into grids ([9ce81c1](https://github.com/phun-ky/interstellar-tools/commit/9ce81c196dec8194f13bfd12b7368f7d24a32eea))
+* 🎸 Join contour segments into lines with joinSegments ([e6a5bf1](https://github.com/phun-ky/interstellar-tools/commit/e6a5bf1ca5e4b90fef8dfa0718fe59a9ec7f5ab1))
+* 🎸 Pick contour levels at an interval with contourLevels ([b7f4ba2](https://github.com/phun-ky/interstellar-tools/commit/b7f4ba224e14e6f843799870b412cb62c64b9642))
+* 🎸 Stitch neighbouring tiles into one grid with stitchTiles ([3cb69bf](https://github.com/phun-ky/interstellar-tools/commit/3cb69bf620c54bc4b2ae656768fd09d320fc0710))
+* 🎸 Tie grids to the map with a geotransform, and tiles with tileGeoTransform ([ff41af4](https://github.com/phun-ky/interstellar-tools/commit/ff41af41dd6afe7c8606c4987bda4afef80d5193))
+* 🎸 Trace contour lines through elevation grids with contours ([789e76b](https://github.com/phun-ky/interstellar-tools/commit/789e76b6a18a90b48fad9df6b0204b1cfc7e90d5))
+
+### Performance change
+
+* ⚡️ Trace contours about 12× faster ([26002e5](https://github.com/phun-ky/interstellar-tools/commit/26002e5a4aad523c1d33f2b867d43bca713b5688))
+
 ## [0.12.4](https://github.com/phun-ky/interstellar-tools/compare/%40interstellar-tools%2Fmaps%400.12.3...%40interstellar-tools%2Fmaps%400.12.4) (2026-11-28)
 
 ### Bug

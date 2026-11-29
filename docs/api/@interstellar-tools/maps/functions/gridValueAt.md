@@ -8,7 +8,7 @@ function gridValueAt(grid: GridInterface, row: number, column: number): number;
 ```
 
 Defined in:
-[terrain/grid.ts:113](https://github.com/phun-ky/interstellar-tools/blob/main/packages/maps/src/terrain/grid.ts#L113)
+[terrain/grid.ts:127](https://github.com/phun-ky/interstellar-tools/blob/main/packages/maps/src/terrain/grid.ts#L127)
 
 Read the value of one **cell** of a grid.
 

@@ -8,7 +8,7 @@ function createGrid(grid: GridInterface): GridInterface;
 ```
 
 Defined in:
-[terrain/grid.ts:65](https://github.com/phun-ky/interstellar-tools/blob/main/packages/maps/src/terrain/grid.ts#L65)
+[terrain/grid.ts:79](https://github.com/phun-ky/interstellar-tools/blob/main/packages/maps/src/terrain/grid.ts#L79)
 
 Create a **raster grid**, such as an elevation model, checking that its parts
 fit together.
