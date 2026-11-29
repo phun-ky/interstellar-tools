@@ -49,6 +49,8 @@ export * from './terrain/contours.js';
 
 export * from './terrain/join-segments.js';
 
+export * from './terrain/contour-levels.js';
+
 export * from './terrain/geotransform.js';
 
 // projections
