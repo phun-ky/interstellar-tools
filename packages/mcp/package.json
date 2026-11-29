@@ -1,6 +1,6 @@
 {
   "name": "@interstellar-tools/mcp",
-  "version": "2.3.4",
+  "version": "2.4.0",
   "description": "Model Context Protocol (MCP) server exposing interstellar-tools orbital mechanics, geodesy and map projection calculations and celestial body datasets to AI assistants.",
   "keywords": [
     "mcp",

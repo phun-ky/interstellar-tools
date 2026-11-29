@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.4.0](https://github.com/phun-ky/interstellar-tools/compare/%40interstellar-tools%2Fmcp%402.3.4...%40interstellar-tools%2Fmcp%402.4.0) (2026-11-29)
+
+### Tasks
+
+* 🤖 @interstellar-tools/maps@0.13.0 ([2af3f19](https://github.com/phun-ky/interstellar-tools/commit/2af3f19aa6e116f52fcfede983b05c55b3751527))
+
+### Feature
+
+* 🎸 Expose contour lines and tile pixels as MCP tools ([32da035](https://github.com/phun-ky/interstellar-tools/commit/32da0359b747996e85eb2c8091350e0797e56e30))
+
 ## [2.3.4](https://github.com/phun-ky/interstellar-tools/compare/%40interstellar-tools%2Fmcp%402.3.3...%40interstellar-tools%2Fmcp%402.3.4) (2026-11-28)
 
 ### Bug
