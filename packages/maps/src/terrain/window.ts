@@ -76,6 +76,57 @@ export const assertCell = (
 };
 
 /**
+ * Throw unless a fractional position lies on the grid: within its outer
+ * edge, half a cell beyond its outer cells' centres.
+ */
+export const assertPosition = (
+  { rows, columns }: GridInterface,
+  { row, column }: { row: number; column: number },
+  name: string
+) => {
+  for (const [part, index, size] of [
+    ['row', row, rows],
+    ['column', column, columns]
+  ] as const) {
+    if (!Number.isFinite(index))
+      throw new TypeError(
+        `${name}.${part} must be a finite number. Received: ${index}`
+      );
+
+    if (index < -0.5 || index > size - 0.5)
+      throw new RangeError(
+        `${name}.${part} must be in [-0.5, ${size - 0.5}]. Received: ${index}`
+      );
+  }
+};
+
+/**
+ * Throw unless `radius` is a body's radius: positive, or `Infinity` for flat
+ * ground.
+ */
+export const assertRadius = (radius: number) => {
+  if (Number.isNaN(radius) || radius <= 0)
+    throw new RangeError(
+      `radius must be > 0, or Infinity for flat ground. Received: ${radius}`
+    );
+};
+
+/** Throw unless the Sun's azimuth is finite and its elevation in [−π/2, π/2]. */
+export const assertSun = (sunAzimuth: number, sunElevation: number) => {
+  for (const [name, x] of [
+    ['sunAzimuth', sunAzimuth],
+    ['sunElevation', sunElevation]
+  ] as const)
+    if (!Number.isFinite(x))
+      throw new TypeError(`${name} must be a finite number. Received: ${x}`);
+
+  if (Math.abs(sunElevation) > Math.PI / 2)
+    throw new RangeError(
+      `sunElevation must be in [-π/2, π/2]. Received: ${sunElevation}`
+    );
+};
+
+/**
  * The 3 × 3 neighbourhood of a cell, row by row from the north-west:
  * `[z11, z12, z13, z21, z22, z23, z31, z32, z33]`, with `z22` the cell itself.
  * `null` if it leaves the grid or holds a missing cell.

@@ -37,6 +37,20 @@ export * from './terrain/terrain-roughness-index.js';
 
 export * from './terrain/hillshade.js';
 
+export * from './terrain/sunlit.js';
+
+export * from './terrain/viewshed.js';
+
+export * from './terrain/grid-value-between.js';
+
+export * from './terrain/crop-grid.js';
+
+export * from './terrain/downsample-grid.js';
+
+export * from './terrain/profile.js';
+
+export * from './terrain/ellipse.js';
+
 export * from './terrain/curvature.js';
 
 export * from './terrain/flow-directions.js';
