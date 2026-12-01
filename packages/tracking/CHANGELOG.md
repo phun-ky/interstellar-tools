@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.13.9](https://github.com/phun-ky/interstellar-tools/compare/%40interstellar-tools%2Ftracking%400.13.8...%40interstellar-tools%2Ftracking%400.13.9) (2026-12-01)
+
+### Bug
+
+* **deps:** drop glob-bin, which pins a vulnerable glob (GHSA-qxr8-q827-836c) ([c1c20b5](https://github.com/phun-ky/interstellar-tools/commit/c1c20b583adb4d644b8b0ea8cea3f0ed15db7661))
+
 ## [0.13.8](https://github.com/phun-ky/interstellar-tools/compare/%40interstellar-tools%2Ftracking%400.13.7...%40interstellar-tools%2Ftracking%400.13.8) (2026-12-01)
 
 ### Tasks
