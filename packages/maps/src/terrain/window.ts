@@ -127,6 +127,72 @@ export const assertSun = (sunAzimuth: number, sunElevation: number) => {
 };
 
 /**
+ * The value between cells at a place on the grid, blended from the four
+ * round it, for {@link gridValueBetween}: `NaN` next to a missing cell. The
+ * place must already be on the grid.
+ */
+export const blend = (
+  { rows, columns, values, noData }: GridInterface,
+  rowAt: number,
+  columnAt: number
+): number => {
+  // On the outer half cell, the outer cells' values carry on
+  const row = Math.min(rows - 1, Math.max(0, rowAt));
+  const column = Math.min(columns - 1, Math.max(0, columnAt));
+  const row0 = Math.min(Math.floor(row), Math.max(0, rows - 2));
+  const column0 = Math.min(Math.floor(column), Math.max(0, columns - 2));
+  const v = row - row0;
+  const u = column - column0;
+
+  let sum = 0;
+
+  for (const [r, c, weight] of [
+    [row0, column0, (1 - u) * (1 - v)],
+    [row0, column0 + 1, u * (1 - v)],
+    [row0 + 1, column0, (1 - u) * v],
+    [row0 + 1, column0 + 1, u * v]
+  ] as const) {
+    if (weight === 0) continue;
+
+    const z = values[r * columns + c]!;
+
+    if (Number.isNaN(z) || z === noData) return NaN;
+
+    assertHeight(z);
+    sum += weight * z;
+  }
+
+  return sum;
+};
+
+/**
+ * The ground's height at a place on the grid: between cells, or next to a
+ * missing cell the nearest cell's own, so ground beside a gap still counts.
+ * `NaN` on a missing cell.
+ */
+export const heightNear = (
+  grid: GridInterface,
+  row: number,
+  column: number
+): number => {
+  const z = blend(grid, row, column);
+
+  if (!Number.isNaN(z)) return z;
+
+  const nearest =
+    grid.values[
+      Math.min(grid.rows - 1, Math.max(0, Math.round(row))) * grid.columns +
+        Math.min(grid.columns - 1, Math.max(0, Math.round(column)))
+    ]!;
+
+  if (nearest === grid.noData) return NaN;
+
+  assertHeight(nearest);
+
+  return nearest;
+};
+
+/**
  * The 3 × 3 neighbourhood of a cell, row by row from the north-west:
  * `[z11, z12, z13, z21, z22, z23, z31, z32, z33]`, with `z22` the cell itself.
  * `null` if it leaves the grid or holds a missing cell.

@@ -90,6 +90,25 @@ describe('ellipseCells', () => {
     );
   });
 
+  test('throws for an infinite value inside, in a grid written by hand, and not outside', () => {
+    const hand = (values: number[]) => ({
+      rows: 1,
+      columns: 3,
+      values,
+      cellSize: { x: 10, y: 10 }
+    });
+    const centred = { ...eastWest, centre: { row: 0, column: 0 } };
+
+    // 30 m by 10 m round column 0: columns 0 to 2 are inside
+    assert.throws(
+      () => ellipseCells(hand([0, Infinity, 0]), centred),
+      TypeError
+    );
+    assert.doesNotThrow(() =>
+      ellipseCells(hand([0, 0, Infinity]), { ...centred, semiMajorAxis: 15 })
+    );
+  });
+
   test('throws for an ellipse that isn’t finite, or an axis that isn’t > 0', () => {
     for (const ellipse of [
       { ...eastWest, centre: { row: NaN, column: 5 } },

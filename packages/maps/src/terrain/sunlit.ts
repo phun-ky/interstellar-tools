@@ -1,22 +1,30 @@
 import type { Radians } from '@interstellar-tools/types';
 
 import type { GridInterface } from './grid.js';
-import { assertGrid, assertHeight, assertRadius, assertSun } from './window.js';
+import {
+  assertGrid,
+  assertHeight,
+  assertRadius,
+  assertSun,
+  heightNear
+} from './window.js';
 
 /**
  * Which cells of an elevation grid the **Sun reaches**, and which lie in the
  * **shadow** of other terrain, such as a crater's rim.
  *
  * From each cell, the line to the Sun is followed a cell at a time, until it
- * is higher than any ground or leaves the grid. The cell is in shadow if
- * ground on the way rises above it:
+ * is higher than any ground or leaves the grid, with the ground's height at
+ * each point on it from {@link gridValueBetween}, or the nearest cell's own
+ * next to a missing one. The cell is in shadow if ground on the way rises
+ * above it:
  *
  * $$
  * z(d) > z_0 + d \tan\alpha + \frac{d^2}{2R}
  * $$
  *
  * Where:
- * - $ z_0 $ is the cell's height, and $ z(d) $ the ground's height $ d $ towards the Sun, from the nearest cell
+ * - $ z_0 $ is the cell's height, and $ z(d) $ the ground's height $ d $ towards the Sun
  * - $ \alpha $ is the Sun's elevation, and $ R $ the body's `radius`: $ d^2 / 2R $ is how far its curve drops far ground
  *
  * **Units**
@@ -88,19 +96,25 @@ export const sunlitGrid = (
     const row0 = Math.floor(i / columns);
     const column0 = i % columns;
 
+    // At exactly d along the ray, not at the nearest cell, which can be
+    // farther, or to one side of a mirror-image ray and not the other
     for (let n = 1; ; n++) {
-      const row = Math.round(row0 + dr * n);
-      const column = Math.round(column0 + dc * n);
+      const row = row0 + dr * n;
+      const column = column0 + dc * n;
       const d = n * step;
       const ray = z + d * rise + (d * d) / (2 * radius);
 
-      if (row < 0 || column < 0 || row >= rows || column >= columns) return 1;
+      if (
+        row < -0.5 ||
+        column < -0.5 ||
+        row > rows - 0.5 ||
+        column > columns - 0.5
+      )
+        return 1;
 
       if (ray > highest) return 1;
 
-      const ground = values[row * columns + column]!;
-
-      if (!missing(ground) && ground > ray) return 0;
+      if (heightNear(grid, row, column) > ray) return 0;
     }
   });
 

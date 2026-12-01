@@ -1,5 +1,5 @@
 import type { GridInterface, GridPositionInterface } from './grid.js';
-import { assertGrid, assertHeight, assertPosition } from './window.js';
+import { assertGrid, assertPosition, blend } from './window.js';
 
 /**
  * The **value between cells** of a grid, at a fractional position: blended
@@ -54,32 +54,5 @@ export const gridValueBetween = (
   assertGrid(grid);
   assertPosition(grid, position, 'position');
 
-  const { rows, columns, values, noData } = grid;
-  // On the outer half cell, the outer cells' values carry on
-  const row = Math.min(rows - 1, Math.max(0, position.row));
-  const column = Math.min(columns - 1, Math.max(0, position.column));
-  const row0 = Math.min(Math.floor(row), Math.max(0, rows - 2));
-  const column0 = Math.min(Math.floor(column), Math.max(0, columns - 2));
-  const v = row - row0;
-  const u = column - column0;
-
-  let sum = 0;
-
-  for (const [r, c, weight] of [
-    [row0, column0, (1 - u) * (1 - v)],
-    [row0, column0 + 1, u * (1 - v)],
-    [row0 + 1, column0, (1 - u) * v],
-    [row0 + 1, column0 + 1, u * v]
-  ] as const) {
-    if (weight === 0) continue;
-
-    const z = values[r * columns + c]!;
-
-    if (Number.isNaN(z) || z === noData) return NaN;
-
-    assertHeight(z);
-    sum += weight * z;
-  }
-
-  return sum;
+  return blend(grid, position.row, position.column);
 };

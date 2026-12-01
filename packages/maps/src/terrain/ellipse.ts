@@ -1,7 +1,7 @@
 import type { Radians } from '@interstellar-tools/types';
 
 import type { GridInterface, GridPositionInterface } from './grid.js';
-import { assertGrid } from './window.js';
+import { assertGrid, assertHeight } from './window.js';
 
 /**
  * An ellipse on the ground, such as a landing ellipse or an impact's
@@ -141,7 +141,7 @@ export const ellipseOutline = (
  * @param grid - The grid, of heights or anything else.
  * @param ellipse - The ellipse.
  * @returns The grid's values inside the ellipse, `NaN` outside.
- * @throws {TypeError} If a size, cell size or the ellipse's centre, axes or azimuth is not finite.
+ * @throws {TypeError} If a size, cell size or the ellipse's centre, axes or azimuth is not finite, or a cell inside holds an infinite value.
  * @throws {RangeError} If the grid's parts don't fit together, or an axis is not > 0.
  * @group Terrain
  *
@@ -175,7 +175,11 @@ export const ellipseCells = (
       const long = east * Math.sin(azimuth) + north * Math.cos(azimuth);
       const short = east * Math.cos(azimuth) - north * Math.sin(azimuth);
 
-      return (long / a) ** 2 + (short / b) ** 2 <= 1 && z !== noData ? z : NaN;
+      if ((long / a) ** 2 + (short / b) ** 2 > 1 || z === noData) return NaN;
+
+      assertHeight(z);
+
+      return z;
     }),
     cellSize: { x: cellSize.x, y: cellSize.y }
   };

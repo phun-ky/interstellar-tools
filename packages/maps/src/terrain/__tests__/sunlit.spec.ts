@@ -53,6 +53,56 @@ describe('sunlitGrid', () => {
     assert.equal(middleRow(sunlitGrid(walled(), WEST, toRad(40), 10))[6], 1);
   });
 
+  test('lights a slope from a Sun above it, at any angle to the grid', () => {
+    // 20 × 20 cells of 10 m, rising 8° towards the north-east
+    const rising = createGrid({
+      rows: 20,
+      columns: 20,
+      values: Array.from({ length: 400 }, (_, i) => {
+        const east = (i % 20) * 10;
+        const north = (19 - Math.floor(i / 20)) * 10;
+
+        return ((east + north) / Math.SQRT2) * Math.tan(toRad(8));
+      }),
+      cellSize: { x: 10, y: 10 }
+    });
+    const shaded = (sun: number) =>
+      [...sunlitGrid(rising, toRad(45), toRad(sun), Infinity).values].filter(
+        (v) => v === 0
+      ).length;
+
+    // 10° up, above the slope: lit everywhere. Rounding each step to the
+    // nearest cell, √2 cells away on the diagonal, put 361 cells in shadow
+    assert.equal(shaded(10), 0);
+    // 7° up, below it: the slope ahead shades all but the cells at its top
+    assert.ok(shaded(7) > 300);
+  });
+
+  test('casts mirror-image shadows from mirror-image Suns', () => {
+    // A cone 21 cells across, its peak 40 m up in the middle
+    const cone = createGrid({
+      rows: 21,
+      columns: 21,
+      values: Array.from({ length: 441 }, (_, i) =>
+        Math.max(0, 40 - 4 * Math.hypot(Math.floor(i / 21) - 10, (i % 21) - 10))
+      ),
+      cellSize: { x: 10, y: 10 }
+    });
+
+    for (const azimuth of [30, 63.4, 100, 150]) {
+      const east = sunlitGrid(cone, toRad(azimuth), toRad(8), Infinity);
+      const west = sunlitGrid(cone, toRad(-azimuth), toRad(8), Infinity);
+
+      for (let row = 0; row < 21; row++)
+        for (let column = 0; column < 21; column++)
+          assert.equal(
+            east.values[row * 21 + column],
+            west.values[row * 21 + 20 - column],
+            `${azimuth}° at ${row}, ${column}`
+          );
+    }
+  });
+
   test('puts everything in shadow with the Sun set', () => {
     assert.deepEqual(
       middleRow(sunlitGrid(walled(), WEST, toRad(-5), Infinity)),

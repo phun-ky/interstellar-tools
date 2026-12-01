@@ -1,33 +1,10 @@
-import { gridValueBetween } from './grid-value-between.js';
 import type { GridInterface, GridPositionInterface } from './grid.js';
 import {
   assertGrid,
-  assertHeight,
   assertPosition,
-  assertRadius
+  assertRadius,
+  heightNear
 } from './window.js';
-
-/**
- * The height at a place on the grid: between cells, or next to a missing
- * cell the nearest cell's own, so ground beside a gap still counts.
- */
-const heightNear = (grid: GridInterface, row: number, column: number) => {
-  const z = gridValueBetween(grid, { row, column });
-
-  if (!Number.isNaN(z)) return z;
-
-  const nearest =
-    grid.values[
-      Math.min(grid.rows - 1, Math.max(0, Math.round(row))) * grid.columns +
-        Math.min(grid.columns - 1, Math.max(0, Math.round(column)))
-    ]!;
-
-  if (nearest === grid.noData) return NaN;
-
-  assertHeight(nearest);
-
-  return nearest;
-};
 
 /**
  * The **viewshed** of a point on an elevation grid: the ground that can be

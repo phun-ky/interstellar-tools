@@ -76,6 +76,36 @@ describe('pathProfile', () => {
     );
   });
 
+  test('samples a repeated point once', () => {
+    const at = (path: { row: number; column: number }[]) =>
+      pathProfile(ramp, path).map(({ distance }) => distance);
+
+    assert.deepEqual(
+      at([
+        { row: 1, column: 1 },
+        { row: 1, column: 1 },
+        { row: 1, column: 3 }
+      ]),
+      [0, 10, 20]
+    );
+    assert.deepEqual(
+      at([
+        { row: 1, column: 1 },
+        { row: 1, column: 2 },
+        { row: 1, column: 2 },
+        { row: 2, column: 2 }
+      ]),
+      [0, 10, 20]
+    );
+    assert.deepEqual(
+      at([
+        { row: 1, column: 1 },
+        { row: 1, column: 1 }
+      ]),
+      [0]
+    );
+  });
+
   test('throws for a path of fewer than two points', () => {
     assert.throws(() => pathProfile(ramp, [{ row: 0, column: 0 }]), RangeError);
     assert.throws(() => pathProfile(ramp, []), RangeError);

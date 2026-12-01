@@ -105,7 +105,7 @@ export const profile = (
  * ::: info Notes
  *
  * - A corner is sampled once, at the end of the leg into it.
- * - A leg of no length adds nothing but its end.
+ * - A leg of no length adds nothing: a point repeated is sampled once.
  *
  * :::
  *
@@ -143,11 +143,18 @@ export const pathProfile = (
 
   path.slice(1).forEach((to, i) => {
     const leg = profile(grid, path[i]!, to);
+    const length = leg[leg.length - 1]!.distance;
 
-    for (const { distance, height } of i ? leg.slice(1) : leg)
+    // The start once, then each leg past its first sample; a leg of no
+    // length has nothing past it
+    if (!points.length) points.push(leg[0]!);
+
+    if (!length) return;
+
+    for (const { distance, height } of leg.slice(1))
       points.push({ distance: along + distance, height });
 
-    along += leg[leg.length - 1]!.distance;
+    along += length;
   });
 
   return points;
