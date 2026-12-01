@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.0.5](https://github.com/phun-ky/interstellar-tools/compare/%40interstellar-tools%2Fconstants%403.0.4...%40interstellar-tools%2Fconstants%403.0.5) (2026-12-01)
+
+### Documentation
+
+* **constants:** fix the parsec definition and withObservations' groups ([92e4197](https://github.com/phun-ky/interstellar-tools/commit/92e4197547ad61cfb3996855ef1257e5a71d2f39))
+
+### Bug
+
+* **deps:** drop glob-bin, which pins a vulnerable glob (GHSA-qxr8-q827-836c) ([c1c20b5](https://github.com/phun-ky/interstellar-tools/commit/c1c20b583adb4d644b8b0ea8cea3f0ed15db7661))
+
 ## [3.0.4](https://github.com/phun-ky/interstellar-tools/compare/%40interstellar-tools%2Fconstants%403.0.3...%40interstellar-tools%2Fconstants%403.0.4) (2026-11-28)
 
 ### Bug
