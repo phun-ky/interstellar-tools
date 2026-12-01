@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.4.1](https://github.com/phun-ky/interstellar-tools/compare/%40interstellar-tools%2Fmcp%402.4.0...%40interstellar-tools%2Fmcp%402.4.1) (2026-12-01)
+
+### Tasks
+
+* 🤖 @interstellar-tools/maps@0.14.0 ([52be3aa](https://github.com/phun-ky/interstellar-tools/commit/52be3aaf5f59b31015cf21fbf0e66fc08dd46dbe))
+
 ## [2.4.0](https://github.com/phun-ky/interstellar-tools/compare/%40interstellar-tools%2Fmcp%402.3.4...%40interstellar-tools%2Fmcp%402.4.0) (2026-11-29)
 
 ### Tasks
