@@ -1,5 +1,5 @@
 import { PLANETS } from '@interstellar-tools/constants';
-import type { Radians } from '@interstellar-tools/types';
+import type { DegreesType, Radians } from '@interstellar-tools/types';
 
 import assert from 'node:assert/strict';
 import test, { describe } from 'node:test';
@@ -18,6 +18,10 @@ import { meridionalRadiusOfCurvature } from '../categories/cartography/meridiona
 import { planetocentricLatitude } from '../categories/cartography/planetocentric-latitude.js';
 import { primeVerticalRadiusOfCurvature } from '../categories/cartography/prime-vertical-radius-of-curvature.js';
 import { sphericalPolygonArea } from '../categories/cartography/spherical-polygon-area.js';
+import { subsolarPoint } from '../categories/cartography/subsolar-point.js';
+import { sunInSky } from '../categories/cartography/sun-in-sky.js';
+import { solarDayLength } from '../categories/orbits/solar-day-length.js';
+import { stateAt } from '../categories/orbits/state-at.js';
 
 // Every number in the geodesy guide (docs/guide/usage/equations/geodesy.md),
 // so the page can't drift from the code.
@@ -135,5 +139,67 @@ describe('Geodesy guide', () => {
 
     assert.equal((sphericalPolygonArea(box, R) / 1e6).toFixed(2), '3318.83');
     assert.equal((flat / 1e6).toFixed(2), '3318.81');
+  });
+
+  test('where the Sun is: due south over Meteor Crater at noon, west over Jezero', () => {
+    const sunOver = (
+      id: string,
+      latitude: number,
+      longitude: number,
+      date: Date
+    ) => {
+      const body = PLANETS.find((planet) => planet.id === id)!;
+      const { r } = stateAt(body.orbit!, date);
+      const subsolar = subsolarPoint(
+        body.rotation!.iau!,
+        [-r[0], -r[1], -r[2]],
+        date
+      );
+
+      return sunInSky(
+        {
+          latitude: latitude as DegreesType,
+          longitude: longitude as DegreesType
+        },
+        subsolar
+      );
+    };
+    const clock = (hours: number) =>
+      `${String(Math.floor(hours)).padStart(2, '0')}:${String(Math.floor((hours % 1) * 60)).padStart(2, '0')}`;
+    const meteor = sunOver(
+      'earth',
+      35.0275,
+      -111.0225,
+      new Date('2024-06-20T19:26:00Z')
+    );
+    const jezero = sunOver(
+      'mars',
+      18.4447,
+      77.4508,
+      new Date('2021-02-18T20:55:00Z')
+    );
+
+    assert.equal(meteor.elevation.toFixed(1), '78.4');
+    assert.equal(meteor.azimuth.toFixed(1), '179.7');
+    assert.equal(clock(Math.round(meteor.localSolarTime * 60) / 60), '12:00');
+    assert.equal((90 - (35.03 - 23.44)).toFixed(1), '78.4');
+    assert.equal(jezero.elevation.toFixed(1), '37.0');
+    assert.equal(jezero.azimuth.toFixed(1), '258.7');
+    assert.equal(clock(jezero.localSolarTime), '15:26');
+    assert.equal(
+      solarDayLength(
+        mars.rotation!.period.value,
+        mars.orbit!.period.value
+      ).toFixed(4),
+      '1.0275'
+    );
+    // Before the rotation models start
+    assert.throws(() =>
+      subsolarPoint(
+        mars.rotation!.iau!,
+        [1, 0, 0],
+        new Date('1969-07-20T20:17:00Z')
+      )
+    );
   });
 });
