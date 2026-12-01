@@ -245,7 +245,11 @@ export default defineConfig({
                   text: 'Elevation tiles',
                   link: '/guide/usage/maps/elevation-tiles'
                 },
-                { text: 'Contour lines', link: '/guide/usage/maps/contours' }
+                { text: 'Contour lines', link: '/guide/usage/maps/contours' },
+                {
+                  text: 'Line of sight, shadows and profiles',
+                  link: '/guide/usage/maps/line-of-sight'
+                }
               ]
             },
             {

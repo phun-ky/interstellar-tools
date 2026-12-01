@@ -321,6 +321,79 @@ gives 3 318.81 km². The difference grows with the box, and the spherical area
 stays exact for any polygon that fits in a hemisphere, around a pole or across
 the antimeridian.
 
+## Where the Sun is
+
+Where is the Sun in a place's sky at a moment? Three steps get there, on any
+planet or moon with an IAU rotation model:
+
+1. `stateAt` puts the body on its orbit at the moment, in the ICRF. The Sun is
+   the other way.
+2. `subsolarPoint` turns that direction into where on the body the Sun is
+   overhead, from the body's rotation model.
+3. `sunInSky` gives the Sun's elevation and azimuth from the place, and the
+   local true solar time.
+
+```ts
+import { PLANETS } from '@interstellar-tools/constants';
+import {
+  stateAt,
+  subsolarPoint,
+  sunInSky
+} from '@interstellar-tools/equations';
+import type { DegreesType } from '@interstellar-tools/types';
+
+const sunOver = (
+  id: string,
+  latitude: number, // degrees, planetocentric
+  longitude: number, // degrees east
+  date: Date
+) => {
+  const body = PLANETS.find((planet) => planet.id === id)!;
+  const { r } = stateAt(body.orbit!, date);
+  const subsolar = subsolarPoint(
+    body.rotation!.iau!,
+    [-r[0], -r[1], -r[2]],
+    date
+  );
+
+  return sunInSky(
+    {
+      latitude: latitude as DegreesType,
+      longitude: longitude as DegreesType
+    },
+    subsolar
+  );
+};
+
+// Meteor Crater, Arizona, at solar noon on the June solstice of 2024
+sunOver('earth', 35.0275, -111.0225, new Date('2024-06-20T19:26:00Z'));
+// elevation ≈ 78.4°, azimuth ≈ 179.7°: due south, at 12:00 local solar time
+
+// Jezero crater as Perseverance landed
+sunOver('mars', 18.4447, 77.4508, new Date('2021-02-18T20:55:00Z'));
+// elevation ≈ 37.0°, azimuth ≈ 258.7°, at 15:26 local solar time
+```
+
+At noon on the solstice the Sun stands $90° - (35.03° - 23.44°) = 78.4°$ above
+Meteor Crater. Over Jezero, NASA's Mars24 clock gives the same 15:26 and 37.0°:
+an afternoon Sun, in the west.
+
+The local solar time runs from 0 to 24 over the body's solar day, noon to noon:
+`solarDayLength` gives it, 1.0275 Earth days on Mars. It's the _true_ solar
+time, a sundial's. Mission clocks keep the local _mean_ solar time, which
+differs from it by up to about 50 minutes on Mars.
+
+::: tip Light the terrain
+
+Pass the elevation and azimuth, in radians, to `hillshadeGrid` and `sunlitGrid`
+to light an elevation grid and find its shadows, as in
+[line of sight, shadows and profiles](/guide/usage/maps/line-of-sight#light-and-shadow).
+
+:::
+
+The rotation models start in 1972, so `subsolarPoint` can't place the Sun before
+then: not for Apollo 11, for example.
+
 ## Next
 
 - [Maps](/guide/usage/maps): project these coordinates onto a flat map, cut it

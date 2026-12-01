@@ -5,12 +5,15 @@ into the crater's lake. The delta's front, a slope of layered sediment, is where
 the science is. It is also the last place you'd want to put a lander. In this
 tutorial you'll take a small piece of real terrain on that front, find where a
 lander stays upright, and measure how close it gets you to the rocks you came
-for.
+for. Then find out whether a camera there could see them, what the drive over is
+like, and when the Sun lights them.
 
 - **You'll use:** `createGrid`, `slopeGrid`, `aspectGrid`,
   `terrainRoughnessIndexGrid`, `hillshadeGrid`, `tipOverAngle`,
-  `safeLandingGrid`, `greatCircleDistance`, `PLANETS`
-- **Time:** about 15 minutes
+  `safeLandingGrid`, `greatCircleDistance`, `viewshedGrid`, `profile`,
+  `profileStats`, `stateAt`, `subsolarPoint`, `sunInSky`, `sunlitGrid`,
+  `PLANETS`
+- **Time:** about 25 minutes
 
 <DocPhoto
   src="mars/perseverance-parachute.webp"
@@ -258,7 +261,101 @@ them.
 
 </DocPhoto>
 
-## 7. Try it yourself
+## 7. Can a camera see it?
+
+The site is on the delta top and the target is on the face below it. From the
+site, could a camera see the rocks? `viewshedGrid` answers for every cell: 1
+where it's seen from a point, 0 where something nearer is in the way. Put the
+camera 2 m up, about where Perseverance carries its mast cameras:
+
+```ts
+import { viewshedGrid } from '@interstellar-tools/maps';
+
+// From the site, row 1, column 5, 2 m up, round the curve of Mars
+const seen = viewshedGrid(grid, { row: 1, column: 5 }, 2, R);
+// 1 1 1 1 1 1 1 0 0 0
+// 1 1 1 1 1 1 1 1 0 0    the target, row 2, column 8: hidden
+// 1 1 1 1 1 1 1 1 0 0
+// 1 1 1 1 1 1 1 0 0 0
+// 1 1 1 1 1 1 1 0 0 0
+// 1 1 1 1 1 1 0 0 0 0
+// 1 1 1 1 0 0 0 0 0 0
+// 1 1 0 0 0 0 0 0 0 0
+// 1 1 0 0 0 0 0 0 0 0
+// 1 1 1 0 0 0 0 0 0 0
+```
+
+**54 of the 100 cells** are in view, and the target isn't one of them. The face
+drops away below the delta's edge, as a cliff's face does from its top. Raise
+the camera to 10 m and 62 cells are seen, still not the target. To photograph
+the face, the rover has to drive to the edge, or look up at it from the crater
+floor.
+
+## 8. The drive to the edge
+
+What's the ground like on the way? `profile` samples the heights along the
+straight line from the site to the target, about a cell apart, and
+`profileStats` sums them up:
+
+```ts
+import { profile, profileStats } from '@interstellar-tools/maps';
+
+const drive = profile(grid, { row: 1, column: 5 }, { row: 2, column: 8 });
+const { length, rise, steepestGrade } = profileStats(drive);
+// 5 samples over 62.8 m, down 16.4 m, steepest grade 40.5°
+```
+
+The 62.8 m matches the flat-grid distance in step 6, and the drop is the 16.4 m
+between the two cells. The steepest stretch, 40.5°, is steeper than any cell's
+slope: `slopeGrid` measures each cell across its neighbours, 40 m of ground,
+while the profile's grade is between samples about 16 m apart, right where the
+line goes over the delta's edge.
+
+## 9. When is it lit?
+
+A photograph of the layers needs them in sunlight. Where was the Sun over the
+site as Perseverance landed, on 18 February 2021 at 20:55 UTC? `stateAt` puts
+Mars on its orbit, `subsolarPoint` finds where on Mars the Sun was overhead, and
+`sunInSky` gives where it stood in the site's sky:
+
+```ts
+import {
+  stateAt,
+  subsolarPoint,
+  sunInSky
+} from '@interstellar-tools/equations';
+import type { DegreesType } from '@interstellar-tools/types';
+
+const landed = new Date('2021-02-18T20:55:00Z');
+const { r } = stateAt(mars.orbit!, landed);
+const subsolar = subsolarPoint(
+  mars.rotation!.iau!,
+  [-r[0], -r[1], -r[2]],
+  landed
+);
+const sun = sunInSky(
+  { latitude: 18.464557 as DegreesType, longitude: 77.422182 as DegreesType },
+  subsolar
+);
+// elevation ≈ 37.0°, azimuth ≈ 258.7°, at 15:26 local solar time
+```
+
+An afternoon Sun, in the west-south-west. The front faces east, away from it.
+`hillshadeGrid` makes the target nearly black, at 0.07, and `sunlitGrid` shows
+it's in the shadow of the delta's edge too, with the cell above it:
+
+```ts
+import { sunlitGrid } from '@interstellar-tools/maps';
+
+const lit = sunlitGrid(grid, rad(sun.azimuth), rad(sun.elevation), R);
+// 2 cells in shadow: column 8, in rows 1 and 2, the target
+```
+
+Come back in the morning. At 14:00 UTC the same sol, 08:42 at the site, the Sun
+is 39.0° up in the east-south-east (azimuth 102.4°). The target faces it
+squarely, at 0.95, and nothing on the grid is in shadow.
+
+## 10. Try it yourself
 
 - In the last map, set the touchdown tilt to 0°. Why doesn't the number of safe
   cells change?
@@ -269,3 +366,7 @@ them.
 - Once a rover is down, its team plans by the local time at the site. What time
   is it in Jezero crater now? Work it out with `marsLocalMeanSolarTime`, as in
   [How long is a day on Mars?](/learn/days-on-other-worlds)
+- How high would the camera at the site need to be to see the target? Try
+  `viewshedGrid` with taller masts.
+- At what local time does the target fall into shadow? Step the moment through
+  the afternoon and watch `sunlitGrid`.

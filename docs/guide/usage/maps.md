@@ -311,6 +311,15 @@ would flow. `flowDirections` sends each cell to its steepest lower neighbour,
 `topographicWetnessIndex` combines that area with the slope: high where water
 collects, in valley floors and hollows.
 
+### Line of sight, shadows and profiles
+
+`viewshedGrid` finds the ground a camera sees from a point, and `sunlitGrid` the
+shadows other terrain casts, both round the body's curve. `profile` and
+`pathProfile` give the heights along a line or a route, and `ellipseCells` the
+ground inside an area such as a landing ellipse.
+[Line of sight, shadows and profiles](/guide/usage/maps/line-of-sight) works
+through them on a hill.
+
 ### Grids from the web, and contour lines
 
 [Elevation tiles](/guide/usage/maps/elevation-tiles) gets a grid like this from
@@ -324,6 +333,8 @@ web map tiles, stitches them, and puts places on it by latitude and longitude.
 - [Elevation tiles](/guide/usage/maps/elevation-tiles) and
   [contour lines](/guide/usage/maps/contours): real terrain, as a topographic
   map.
+- [Line of sight, shadows and profiles](/guide/usage/maps/line-of-sight): what
+  can be seen from a point, where shadows fall, and the heights along a route.
 - The [maps reference](/api/@interstellar-tools/maps/) has every function, with
   its formula, units and limits, and the imaging and landing functions this page
   doesn't cover.

@@ -10,17 +10,26 @@ import {
 import { inverseMercator, mercator } from '../projections/mercator.js';
 import { contourLevels } from '../terrain/contour-levels.js';
 import { contours } from '../terrain/contours.js';
+import { cropGrid } from '../terrain/crop-grid.js';
+import { downsampleGrid } from '../terrain/downsample-grid.js';
+import { ellipseCells, ellipseOutline } from '../terrain/ellipse.js';
 import { cellToMap, mapToCell } from '../terrain/geotransform.js';
-import { createGrid } from '../terrain/grid.js';
+import { gridValueBetween } from '../terrain/grid-value-between.js';
+import { createGrid, type GridInterface } from '../terrain/grid.js';
+import { hillshadeGrid } from '../terrain/hillshade.js';
 import { joinSegments } from '../terrain/join-segments.js';
+import { pathProfile, profile, profileStats } from '../terrain/profile.js';
+import { slopeGrid } from '../terrain/slope.js';
+import { sunlitGrid } from '../terrain/sunlit.js';
+import { viewshedGrid } from '../terrain/viewshed.js';
 import { decodeElevationTile } from '../tiles/elevation-tile.js';
 import { stitchTiles } from '../tiles/stitch-tiles.js';
 import { tileAt } from '../tiles/tile-at.js';
 import { tileGeoTransform } from '../tiles/tile-geotransform.js';
 
-// Every number in the elevation tiles and contour lines guides
-// (docs/guide/usage/maps/elevation-tiles.md and contours.md), so the pages
-// can't drift from the code.
+// Every number in the elevation tiles, contour lines and line of sight guides
+// (docs/guide/usage/maps/elevation-tiles.md, contours.md and
+// line-of-sight.md), so the pages can't drift from the code.
 
 const toRad = (deg: number) => ((deg * Math.PI) / 180) as Radians;
 const toDeg = (rad: number) => (rad * 180) / Math.PI;
@@ -185,5 +194,141 @@ describe('Contour lines guide', () => {
 
   test('more than 10 000 levels is refused', () => {
     assert.throws(() => contourLevels(hill, 0.001), /more than 10000/);
+  });
+});
+
+describe('Line of sight, shadows and profiles guide', () => {
+  const values: number[] = [];
+
+  for (let row = 0; row < 41; row++)
+    for (let column = 0; column < 41; column++) {
+      const r = Math.hypot(row - 20, column - 20) * 10;
+
+      values.push(95 * Math.exp(-(r * r) / (2 * 80 * 80)));
+    }
+
+  const hill = createGrid({
+    rows: 41,
+    columns: 41,
+    values,
+    cellSize: { x: 10, y: 10 }
+  });
+  const R = 6_371_000;
+  const count = ({ values }: GridInterface, value: number) =>
+    [...values].filter((v) => v === value).length;
+  /** The columns along row 20, through the top, that hold `value`. */
+  const along = ({ values }: GridInterface, value: number) =>
+    [...values]
+      .slice(20 * 41, 21 * 41)
+      .flatMap((v, column) => (v === value ? [column] : []));
+  const columns = (from: number, to: number) =>
+    Array.from({ length: to - from + 1 }, (_, i) => from + i);
+
+  test('the hill is steepest at 35.5°', () => {
+    const slopes = [...slopeGrid(hill).values].filter((s) => !Number.isNaN(s));
+
+    assert.equal(fixed(toDeg(Math.max(...slopes)), 1), '35.5');
+  });
+
+  test('the height between the top and its neighbour', () => {
+    assert.equal(
+      fixed(gridValueBetween(hill, { row: 20, column: 20.5 }), 2),
+      '94.63'
+    );
+    assert.equal(fixed(hill.values[20 * 41 + 21]!, 2), '94.26');
+  });
+
+  test('the profile over the top, and the route up and down', () => {
+    const across = profile(
+      hill,
+      { row: 20, column: 0 },
+      { row: 20, column: 40 }
+    );
+    const stats = profileStats(across);
+
+    assert.equal(across.length, 41);
+    assert.deepEqual(
+      [stats.length, stats.rise, stats.highest, fixed(stats.lowest, 2)],
+      [400, 0, 95, '4.17']
+    );
+    assert.equal(fixed(toDeg(stats.steepestGrade), 1), '35.6');
+
+    const route = pathProfile(hill, [
+      { row: 20, column: 0 },
+      { row: 20, column: 20 },
+      { row: 0, column: 20 }
+    ]);
+
+    assert.equal(route.length, 41);
+    assert.equal(profileStats(route).length, 400);
+  });
+
+  test('what can be seen from the foot, and from 100 m up', () => {
+    const low = viewshedGrid(hill, { row: 20, column: 0 }, 2, R);
+    const high = viewshedGrid(hill, { row: 20, column: 0 }, 100, R);
+
+    assert.equal(count(low, 1), 311);
+    assert.equal(hill.rows * hill.columns, 1681);
+    assert.deepEqual(along(low, 0), columns(17, 40));
+    assert.equal(count(high, 1), 1057);
+    assert.deepEqual(along(high, 0), columns(21, 40));
+  });
+
+  test('the horizon from 2 m up on Earth, Mars and the Moon', () => {
+    assert.deepEqual(
+      [6_371_000, 3_389_500, 1_737_400].map((r) =>
+        fixed(Math.sqrt(2 * r * 2) / 1000, 1)
+      ),
+      ['5.0', '3.7', '2.6']
+    );
+  });
+
+  test('the shadows of a Sun in the west, 10° and 30° up', () => {
+    const low = sunlitGrid(hill, toRad(270), toRad(10), R);
+    const high = sunlitGrid(hill, toRad(270), toRad(30), R);
+
+    assert.equal(count(low, 0), 463);
+    assert.deepEqual(along(low, 0), columns(22, 40));
+    assert.equal(count(high, 0), 91);
+    assert.deepEqual(along(high, 0), columns(26, 36));
+
+    const shade = hillshadeGrid(hill, toRad(270), toRad(10));
+    const light = (column: number) =>
+      shade.values[20 * 41 + column]! * low.values[20 * 41 + column]!;
+
+    assert.equal(fixed(light(15), 2), '0.66');
+    assert.equal(light(25), 0);
+  });
+
+  test('the ground in an ellipse on the top', () => {
+    const ellipse = {
+      centre: { row: 20, column: 20 },
+      semiMajorAxis: 150,
+      semiMinorAxis: 80,
+      azimuth: toRad(45)
+    };
+    const slopes = [...ellipseCells(slopeGrid(hill), ellipse).values].filter(
+      (s) => !Number.isNaN(s)
+    );
+    const [start] = ellipseOutline(hill, ellipse);
+
+    assert.equal(slopes.length, 371);
+    assert.equal(slopes.filter((s) => s > toRad(25)).length, 320);
+    assert.deepEqual(
+      [fixed(start!.row, 2), fixed(start!.column, 2)],
+      ['9.39', '30.61']
+    );
+  });
+
+  test('a cropped and a coarser grid', () => {
+    const crop = cropGrid(hill, { top: 10, bottom: 30, left: 10, right: 30 });
+    const coarse = downsampleGrid(hill, 4);
+
+    assert.deepEqual([crop.rows, crop.columns], [21, 21]);
+    assert.deepEqual(
+      [coarse.rows, coarse.columns, coarse.cellSize.x],
+      [10, 10, 40]
+    );
+    assert.equal(fixed(Math.max(...coarse.values), 1), '90.0');
   });
 });

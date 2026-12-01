@@ -1,6 +1,11 @@
 import { PLANETS } from '@interstellar-tools/constants';
-import { greatCircleDistance } from '@interstellar-tools/equations';
-import type { Radians } from '@interstellar-tools/types';
+import {
+  greatCircleDistance,
+  stateAt,
+  subsolarPoint,
+  sunInSky
+} from '@interstellar-tools/equations';
+import type { DegreesType, Radians } from '@interstellar-tools/types';
 
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -12,8 +17,11 @@ import { tipOverAngle } from '../landing/tip-over-angle.js';
 import { aspectGrid } from '../terrain/aspect.js';
 import { createGrid, type GridInterface } from '../terrain/grid.js';
 import { hillshadeGrid } from '../terrain/hillshade.js';
+import { profile, profileStats } from '../terrain/profile.js';
 import { slopeGrid } from '../terrain/slope.js';
+import { sunlitGrid } from '../terrain/sunlit.js';
 import { terrainRoughnessIndexGrid } from '../terrain/terrain-roughness-index.js';
+import { viewshedGrid } from '../terrain/viewshed.js';
 
 // The numbers in docs/learn/choose-a-landing-site-on-mars.md, from the grid
 // its <MarsLandingGrid> widget draws
@@ -233,5 +241,108 @@ describe('Choose a landing site on Mars (tutorial)', () => {
       Math.hypot(3 * JEZERO.cellSize.x, JEZERO.cellSize.y).toFixed(1),
       '62.8'
     );
+  });
+
+  const mars = PLANETS.find((planet) => planet.id === 'mars')!;
+  const R = mars.radius.value * 1000;
+  const site = { row: 1, column: 5 };
+  /** The Sun over the site at a moment. */
+  const sunAt = (date: Date) => {
+    const { r } = stateAt(mars.orbit!, date);
+
+    return sunInSky(
+      {
+        latitude: JEZERO.latitudes[1]! as DegreesType,
+        longitude: JEZERO.longitudes[5]! as DegreesType
+      },
+      subsolarPoint(mars.rotation!.iau!, [-r[0], -r[1], -r[2]], date)
+    );
+  };
+  const zeros = (g: GridInterface) =>
+    cells.filter(({ row, column }) => at(g, row, column) === 0);
+
+  test('7. sees 54 cells from the site 2 m up, not the target, nor from 10 m', () => {
+    const seen = viewshedGrid(grid, site, 2, R);
+    // The map the page prints, row by row
+    const rows = Array.from({ length: 10 }, (_, row) =>
+      Array.from({ length: 10 }, (_, column) => at(seen, row, column)).join(' ')
+    );
+
+    assert.equal(count(seen), 54);
+    assert.equal(at(seen, 2, 8), 0);
+    rows.forEach((row) => assert.ok(PAGE.includes(`// ${row}`), row));
+
+    const higher = viewshedGrid(grid, site, 10, R);
+
+    assert.equal(count(higher), 62);
+    assert.equal(at(higher, 2, 8), 0);
+  });
+
+  test('8. drives 62.8 m down 16.4 m to the target, 40.5° at the steepest', () => {
+    const drive = profile(grid, site, { row: 2, column: 8 });
+    const { length, rise, steepestGrade } = profileStats(drive);
+
+    assert.equal(drive.length, 5);
+    assert.equal(length.toFixed(1), '62.8');
+    assert.equal(rise.toFixed(1), '-16.4');
+    assert.equal(toDeg(steepestGrade).toFixed(1), '40.5');
+    // Steeper than any cell's slope, 34.3° at the target
+    assert.ok(
+      toDeg(steepestGrade) >
+        toDeg(
+          Math.max(...inner.map(({ row, column }) => at(slope, row, column)))
+        )
+    );
+    // About 16 m between samples
+    assert.equal((length / 4).toFixed(0), '16');
+  });
+
+  test('9. has the target in shadow as Perseverance landed, and lit in the morning', () => {
+    const landed = sunAt(new Date('2021-02-18T20:55:00Z'));
+    const clock = (hours: number) =>
+      `${String(Math.floor(hours)).padStart(2, '0')}:${String(Math.floor((hours % 1) * 60)).padStart(2, '0')}`;
+
+    assert.equal(landed.elevation.toFixed(1), '37.0');
+    assert.equal(landed.azimuth.toFixed(1), '258.7');
+    assert.equal(clock(landed.localSolarTime), '15:26');
+
+    const lit = sunlitGrid(
+      grid,
+      toRad(landed.azimuth),
+      toRad(landed.elevation),
+      R
+    );
+    const facing = hillshadeGrid(
+      grid,
+      toRad(landed.azimuth),
+      toRad(landed.elevation)
+    );
+
+    assert.equal(at(facing, 2, 8).toFixed(2), '0.07');
+    assert.deepEqual(zeros(lit), [
+      { row: 1, column: 8 },
+      { row: 2, column: 8 }
+    ]);
+
+    const morning = sunAt(new Date('2021-02-18T14:00:00Z'));
+    const morningLit = sunlitGrid(
+      grid,
+      toRad(morning.azimuth),
+      toRad(morning.elevation),
+      R
+    );
+
+    assert.equal(clock(morning.localSolarTime), '08:42');
+    assert.equal(morning.elevation.toFixed(1), '39.0');
+    assert.equal(morning.azimuth.toFixed(1), '102.4');
+    assert.equal(
+      at(
+        hillshadeGrid(grid, toRad(morning.azimuth), toRad(morning.elevation)),
+        2,
+        8
+      ).toFixed(2),
+      '0.95'
+    );
+    assert.deepEqual(zeros(morningLit), []);
   });
 });
