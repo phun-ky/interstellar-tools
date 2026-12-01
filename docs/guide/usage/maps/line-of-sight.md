@@ -67,10 +67,9 @@ the outer cells' heights carry on.
 ```ts
 import { profile, profileStats } from '@interstellar-tools/maps';
 
-// West to east, over the top
+// West to east, over the top: 41 samples, a cell apart
 const across = profile(hill, { row: 20, column: 0 }, { row: 20, column: 40 });
 
-across.length; // 41 samples, a cell apart
 profileStats(across);
 // length 400 m, rise 0 m, highest 95 m, lowest ≈ 4.17 m,
 // steepestGrade ≈ 35.6°, in radians
@@ -87,14 +86,12 @@ the distance on, sampling each corner once:
 ```ts
 import { pathProfile } from '@interstellar-tools/maps';
 
-// Up to the top from the west, then down to the north
+// Up to the top from the west, then down to the north: 41 samples, over 400 m
 const route = pathProfile(hill, [
   { row: 20, column: 0 },
   { row: 20, column: 20 },
   { row: 0, column: 20 }
 ]);
-
-route.length; // 41 samples, over 400 m
 ```
 
 ## What can be seen
