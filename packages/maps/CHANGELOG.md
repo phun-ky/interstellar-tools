@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.14.0](https://github.com/phun-ky/interstellar-tools/compare/%40interstellar-tools%2Fmaps%400.13.0...%40interstellar-tools%2Fmaps%400.14.0) (2026-12-01)
+
+### Documentation
+
+* **maps:** add guides for elevation tiles and contour lines ([174b981](https://github.com/phun-ky/interstellar-tools/commit/174b9816b96757b97e980340596db32b9c325c27))
+
+### Feature
+
+* **maps:** add viewshed, cast shadows, profiles, ellipses and grid helpers ([bb3b78f](https://github.com/phun-ky/interstellar-tools/commit/bb3b78f6fd7e88076ce88c0a8c704ab19550d2f0)), references [#467](https://github.com/phun-ky/interstellar-tools/issues/467)
+
+### Bug
+
+* correct sunInSky opposite the Sun and the viewshed beside gaps ([f6c3397](https://github.com/phun-ky/interstellar-tools/commit/f6c3397f093117b1419f6e1ecc082e60251a162f)), references [#467](https://github.com/phun-ky/interstellar-tools/issues/467)
+* **maps:** measure sunlitGrid's shadows along the ray, not to the nearest cell ([ce943b8](https://github.com/phun-ky/interstellar-tools/commit/ce943b8224d1979002e4f65c6febc1737e672a63)), references [#467](https://github.com/phun-ky/interstellar-tools/issues/467)
+
 ## [0.13.0](https://github.com/phun-ky/interstellar-tools/compare/%40interstellar-tools%2Fmaps%400.12.4...%40interstellar-tools%2Fmaps%400.13.0) (2026-11-29)
 
 ### Feature
