@@ -1,4 +1,6 @@
 // Shared by the terrain functions; not part of the public API.
+import { assertFinite } from '../validate.js';
+
 import type { GridInterface } from './grid.js';
 
 /** Throw unless the grid's size, values and cell size fit together. */
@@ -73,6 +75,121 @@ export const assertCell = (
       throw new RangeError(
         `${name} must be an integer in [0, ${size}). Received: ${index}`
       );
+};
+
+/**
+ * Throw unless a fractional position lies on the grid: within its outer
+ * edge, half a cell beyond its outer cells' centres.
+ */
+export const assertPosition = (
+  { rows, columns }: GridInterface,
+  { row, column }: { row: number; column: number },
+  name: string
+) => {
+  for (const [part, index, size] of [
+    ['row', row, rows],
+    ['column', column, columns]
+  ] as const) {
+    if (!Number.isFinite(index))
+      throw new TypeError(
+        `${name}.${part} must be a finite number. Received: ${index}`
+      );
+
+    if (index < -0.5 || index > size - 0.5)
+      throw new RangeError(
+        `${name}.${part} must be in [-0.5, ${size - 0.5}]. Received: ${index}`
+      );
+  }
+};
+
+/**
+ * Throw unless `radius` is a body's radius: positive, or `Infinity` for flat
+ * ground.
+ */
+export const assertRadius = (radius: number) => {
+  if (Number.isNaN(radius) || radius <= 0)
+    throw new RangeError(
+      `radius must be > 0, or Infinity for flat ground. Received: ${radius}`
+    );
+};
+
+/** Throw unless the Sun's azimuth is finite and its elevation in [−π/2, π/2]. */
+export const assertSun = (sunAzimuth: number, sunElevation: number) => {
+  assertFinite([
+    ['sunAzimuth', sunAzimuth],
+    ['sunElevation', sunElevation]
+  ]);
+
+  if (Math.abs(sunElevation) > Math.PI / 2)
+    throw new RangeError(
+      `sunElevation must be in [-π/2, π/2]. Received: ${sunElevation}`
+    );
+};
+
+/**
+ * The value between cells at a place on the grid, blended from the four
+ * round it, for {@link gridValueBetween}: `NaN` next to a missing cell. The
+ * place must already be on the grid.
+ */
+export const blend = (
+  { rows, columns, values, noData }: GridInterface,
+  rowAt: number,
+  columnAt: number
+): number => {
+  // On the outer half cell, the outer cells' values carry on
+  const row = Math.min(rows - 1, Math.max(0, rowAt));
+  const column = Math.min(columns - 1, Math.max(0, columnAt));
+  const row0 = Math.min(Math.floor(row), Math.max(0, rows - 2));
+  const column0 = Math.min(Math.floor(column), Math.max(0, columns - 2));
+  const v = row - row0;
+  const u = column - column0;
+
+  let sum = 0;
+
+  for (const [r, c, weight] of [
+    [row0, column0, (1 - u) * (1 - v)],
+    [row0, column0 + 1, u * (1 - v)],
+    [row0 + 1, column0, (1 - u) * v],
+    [row0 + 1, column0 + 1, u * v]
+  ] as const) {
+    if (weight === 0) continue;
+
+    const z = values[r * columns + c]!;
+
+    if (Number.isNaN(z) || z === noData) return NaN;
+
+    assertHeight(z);
+    sum += weight * z;
+  }
+
+  return sum;
+};
+
+/**
+ * The ground's height at a place on the grid: between cells, or next to a
+ * missing cell the nearest cell's own, so ground beside a gap still counts.
+ * `NaN` on a missing cell.
+ */
+export const heightNear = (
+  grid: GridInterface,
+  row: number,
+  column: number
+): number => {
+  const z = blend(grid, row, column);
+
+  if (!Number.isNaN(z)) return z;
+
+  const nearest =
+    grid.values[
+      Math.min(grid.rows - 1, Math.max(0, Math.round(row))) * grid.columns +
+        Math.min(grid.columns - 1, Math.max(0, Math.round(column)))
+    ]!;
+
+  if (nearest === grid.noData) return NaN;
+
+  assertHeight(nearest);
+
+  return nearest;
 };
 
 /**

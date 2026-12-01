@@ -57,6 +57,8 @@ export * from './categories/cartography/spherical-polygon-area.js';
 
 export * from './categories/cartography/subsolar-point.js';
 
+export * from './categories/cartography/sun-in-sky.js';
+
 export * from './categories/cartography/sun-position.js';
 
 // categories/entry

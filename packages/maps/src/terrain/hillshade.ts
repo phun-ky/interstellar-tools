@@ -5,19 +5,7 @@ import { assertFinite } from '../validate.js';
 import { aspectAt } from './aspect.js';
 import type { GridInterface } from './grid.js';
 import { slopeAt } from './slope.js';
-import { assertGrid, mapGrid } from './window.js';
-
-const assertSun = (sunAzimuth: number, sunElevation: number) => {
-  assertFinite([
-    ['sunAzimuth', sunAzimuth],
-    ['sunElevation', sunElevation]
-  ]);
-
-  if (Math.abs(sunElevation) > Math.PI / 2)
-    throw new RangeError(
-      `sunElevation must be in [-π/2, π/2]. Received: ${sunElevation}`
-    );
-};
+import { assertGrid, assertSun, mapGrid } from './window.js';
 
 /**
  * Compute the **hillshade** of a patch of terrain: how brightly the Sun lights it, from its slope and aspect.
@@ -41,7 +29,7 @@ const assertSun = (sunAzimuth: number, sunElevation: number) => {
  *
  * - It's {@link lambertReflectance} for the ground's normal: what shaded relief maps show. Level ground gets $ \sin\alpha $; a slope facing the Sun gets more, one facing away less.
  * - The Sun's azimuth uses the same convention as the aspect, so a slope faces the Sun when $ \psi = A $.
- * - Only the patch's own orientation counts: it doesn't know about shadows cast by other terrain, such as a crater's rim. A slope can be lit while the Sun is below the horizon, if it faces it steeply enough.
+ * - Only the patch's own orientation counts: it doesn't know about shadows cast by other terrain, such as a crater's rim: {@link sunlitGrid} finds those. A slope can be lit while the Sun is below the horizon, if it faces it steeply enough.
  * - Level ground has no aspect: with `slope` 0, `aspect` is ignored and may be `NaN`. A `NaN` slope, from the edge of a grid or a missing cell, gives `NaN`.
  *
  * :::
