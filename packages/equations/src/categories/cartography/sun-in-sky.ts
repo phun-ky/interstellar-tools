@@ -59,7 +59,13 @@ export interface SunInSkyInterface {
  * Mars24, NASA's Mars clock, gives a local true solar time of 15.44 hours and the Sun 37.0° up at the landing site then: an afternoon Sun, in the west.
  *
  * ```ts
- * import { MOONS, PLANETS } from '@interstellar-tools/constants';
+ * import { PLANETS } from '@interstellar-tools/constants';
+ * import {
+ *   stateAt,
+ *   subsolarPoint,
+ *   sunInSky
+ * } from '@interstellar-tools/equations';
+ * import type { DegreesType } from '@interstellar-tools/types';
  *
  * const mars = PLANETS.find(({ id }) => id === 'mars')!;
  * const landed = new Date('2021-02-18T20:55:00Z');
@@ -121,11 +127,16 @@ export const sunInSky = (
   const phi = place.latitude * DEG;
   const delta = subsolar.latitude * DEG;
   const hour = (place.longitude - subsolar.longitude) * DEG;
+  // Clamped both ways: rounding can carry it just past ±1, opposite the
+  // subsolar point or under it
   const elevation = Math.asin(
-    Math.min(
-      1,
-      Math.sin(phi) * Math.sin(delta) +
-        Math.cos(phi) * Math.cos(delta) * Math.cos(hour)
+    Math.max(
+      -1,
+      Math.min(
+        1,
+        Math.sin(phi) * Math.sin(delta) +
+          Math.cos(phi) * Math.cos(delta) * Math.cos(hour)
+      )
     )
   );
   const azimuth = Math.atan2(

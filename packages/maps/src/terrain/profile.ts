@@ -24,7 +24,7 @@ export interface ProfilePointInterface {
 export interface ProfileStatsInterface {
   /** Its length along the ground, in **m**. */
   length: number;
-  /** The end's height less the start's, in **m**: negative going down. */
+  /** The last height less the first, in **m**: negative going down. */
   rise: number;
   /** The highest and lowest heights on it, in **m**. */
   highest: number;
@@ -164,7 +164,7 @@ export const pathProfile = (
  * ::: info Notes
  *
  * - The grade is between neighbouring samples, about a cell apart from {@link profile}: it's the slope along the line, which is at most the ground's own slope there.
- * - Samples with a `NaN` height are left out of the highest and lowest, and the grades next to them. With none, they're `NaN`, and the grade 0.
+ * - Samples with a `NaN` height are left out: of the rise, which runs from the first sample with a height to the last, of the highest and lowest, and of the grades next to them. With none, the rise, highest and lowest are `NaN`, and the grade 0.
  *
  * :::
  *
@@ -208,11 +208,14 @@ export const profileStats = (
       steepest = Math.max(steepest, Math.atan(climb / run));
   });
 
-  const last = points[points.length - 1]!;
+  const heights = points.filter(({ height }) => !Number.isNaN(height));
 
   return {
-    length: last.distance - points[0]!.distance,
-    rise: last.height - points[0]!.height,
+    length: points[points.length - 1]!.distance - points[0]!.distance,
+    // From the first sample with a height to the last
+    rise: heights.length
+      ? heights[heights.length - 1]!.height - heights[0]!.height
+      : NaN,
     highest,
     lowest,
     steepestGrade: steepest as Radians

@@ -1,6 +1,33 @@
 import { gridValueBetween } from './grid-value-between.js';
 import type { GridInterface, GridPositionInterface } from './grid.js';
-import { assertGrid, assertPosition, assertRadius } from './window.js';
+import {
+  assertGrid,
+  assertHeight,
+  assertPosition,
+  assertRadius
+} from './window.js';
+
+/**
+ * The height at a place on the grid: between cells, or next to a missing
+ * cell the nearest cell's own, so ground beside a gap still counts.
+ */
+const heightNear = (grid: GridInterface, row: number, column: number) => {
+  const z = gridValueBetween(grid, { row, column });
+
+  if (!Number.isNaN(z)) return z;
+
+  const nearest =
+    grid.values[
+      Math.min(grid.rows - 1, Math.max(0, Math.round(row))) * grid.columns +
+        Math.min(grid.columns - 1, Math.max(0, Math.round(column)))
+    ]!;
+
+  if (nearest === grid.noData) return NaN;
+
+  assertHeight(nearest);
+
+  return nearest;
+};
 
 /**
  * The **viewshed** of a point on an elevation grid: the ground that can be
@@ -8,7 +35,8 @@ import { assertGrid, assertPosition, assertRadius } from './window.js';
  * body's curve.
  *
  * Rays go from the point to every cell on the grid's edge, about half a cell
- * a step, with heights from {@link gridValueBetween}. A cell is seen where no
+ * a step, with heights from {@link gridValueBetween}, or the nearest cell's
+ * own next to a missing one. A cell is seen where no
  * ground nearer on the ray rises above the line to it:
  *
  * $$
@@ -33,12 +61,12 @@ import { assertGrid, assertPosition, assertRadius } from './window.js';
  * :::
  *
  * @param grid - Elevation grid, heights in **m**.
- * @param from - The point, in grid coordinates (on the grid, not on a missing cell).
+ * @param from - The point, in grid coordinates (on the grid; its nearest cell not missing).
  * @param height - How far above the ground the eye is, in **m** (finite, ≥ 0).
  * @param radius - The body's radius, in **m** (> 0, or `Infinity` for flat ground).
  * @returns A grid of the same shape: 1 seen, 0 hidden, `NaN` missing.
  * @throws {TypeError} If a size, cell size, the position or `height` is not finite, or a cell holds an infinite value.
- * @throws {RangeError} If the grid's parts don't fit together, the point is off the grid or on a missing cell, `height` is negative, or `radius` is not > 0.
+ * @throws {RangeError} If the grid's parts don't fit together, the point is off the grid or its nearest cell is missing, `height` is negative, or `radius` is not > 0.
  * @group Terrain
  *
  * @example
@@ -67,11 +95,11 @@ export const viewshedGrid = (
 
   assertRadius(radius);
 
-  const ground = gridValueBetween(grid, from);
+  const ground = heightNear(grid, from.row, from.column);
 
   if (Number.isNaN(ground))
     throw new RangeError(
-      `from must not be on or next to a missing cell. Received: ${JSON.stringify(from)}`
+      `from must not be on a missing cell. Received: ${JSON.stringify(from)}`
     );
 
   const { rows, columns, cellSize } = grid;
@@ -95,7 +123,7 @@ export const viewshedGrid = (
     for (let k = 1; k <= steps; k++) {
       const row = from.row + (dr * k) / steps;
       const column = from.column + (dc * k) / steps;
-      const z = gridValueBetween(grid, { row, column });
+      const z = heightNear(grid, row, column);
 
       if (Number.isNaN(z)) continue;
 

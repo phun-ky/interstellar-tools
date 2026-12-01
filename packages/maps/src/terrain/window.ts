@@ -1,4 +1,6 @@
 // Shared by the terrain functions; not part of the public API.
+import { assertFinite } from '../validate.js';
+
 import type { GridInterface } from './grid.js';
 
 /** Throw unless the grid's size, values and cell size fit together. */
@@ -113,12 +115,10 @@ export const assertRadius = (radius: number) => {
 
 /** Throw unless the Sun's azimuth is finite and its elevation in [−π/2, π/2]. */
 export const assertSun = (sunAzimuth: number, sunElevation: number) => {
-  for (const [name, x] of [
+  assertFinite([
     ['sunAzimuth', sunAzimuth],
     ['sunElevation', sunElevation]
-  ] as const)
-    if (!Number.isFinite(x))
-      throw new TypeError(`${name} must be a finite number. Received: ${x}`);
+  ]);
 
   if (Math.abs(sunElevation) > Math.PI / 2)
     throw new RangeError(

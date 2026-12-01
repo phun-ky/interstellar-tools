@@ -67,16 +67,56 @@ describe('viewshedGrid', () => {
     assert.equal(row[10], 1);
   });
 
-  test('throws for a point on or next to a missing cell, or off the grid', () => {
+  test('sees the ground beside a gap, where samples next to it have no height', () => {
+    // Flat, with columns 4 and 6 missing: column 5, between them, is in plain view
+    const gapped = createGrid({
+      rows: 11,
+      columns: 11,
+      values: Array.from({ length: 121 }, (_, i) =>
+        i % 11 === 4 || i % 11 === 6 ? NaN : 0
+      ),
+      cellSize: { x: 10, y: 10 }
+    });
+    const seen = viewshedGrid(gapped, { row: 5, column: 0 }, 100, Infinity);
+
+    assert.deepEqual(
+      Array.from({ length: 11 }, (_, row) => seen.values[row * 11 + 5]),
+      Array(11).fill(1)
+    );
+  });
+
+  test('sees from beside a missing cell, but not from one', () => {
     const holed = walled((values) => {
       values[11] = NaN;
     });
 
+    // Nearest to column 1, which is there
+    assert.equal(
+      viewshedGrid(holed, { row: 1, column: 0.5 }, 2, Infinity).values[12],
+      1
+    );
     assert.throws(() => viewshedGrid(holed, from, 2, Infinity), RangeError);
     assert.throws(
-      () => viewshedGrid(holed, { row: 1, column: 0.5 }, 2, Infinity),
+      () => viewshedGrid(holed, { row: 1, column: 0.4 }, 2, Infinity),
       RangeError
     );
+  });
+
+  test('throws for an infinite value next to a missing cell in a grid written by hand', () => {
+    const bad: GridInterface = {
+      rows: 1,
+      columns: 2,
+      values: [NaN, Infinity],
+      cellSize: { x: 1, y: 1 }
+    };
+
+    assert.throws(
+      () => viewshedGrid(bad, { row: 0, column: 0.6 }, 2, Infinity),
+      TypeError
+    );
+  });
+
+  test('throws for a point off the grid', () => {
     assert.throws(
       () => viewshedGrid(walled(), { row: 3, column: 0 }, 2, Infinity),
       RangeError

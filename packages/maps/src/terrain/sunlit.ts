@@ -28,6 +28,7 @@ import { assertGrid, assertHeight, assertRadius, assertSun } from './window.js';
  * - With the Sun at or below the horizon, every cell is in shadow.
  * - The Sun is a point here: its disc, half a degree across from Earth, would soften the shadows' edges.
  * - It finds cast shadows only. For how brightly the Sun lights the ground it reaches, multiply by {@link hillshadeGrid}.
+ * - Each cell's ray stops once it's higher than the highest ground, or leaves the grid, so the work grows with the cells times that distance in cells. A high Sun is quick; a Sun a degree or two up over a large grid with one tall peak walks most rays to the grid's edge, millions of steps for every million cells. For that, work on a {@link downsampleGrid} first.
  *
  * :::
  *

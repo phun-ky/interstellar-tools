@@ -106,13 +106,23 @@ describe('profileStats', () => {
 
     assert.deepEqual([stats.highest, stats.lowest], [6, 4]);
     close(stats.steepestGrade, Math.atan(0.2));
-    assert.ok(Number.isNaN(stats.rise));
+    // From the first sample with a height, as the extremes leave it out
+    assert.equal(stats.rise, 2);
+    assert.equal(
+      profileStats([
+        { distance: 0, height: 3 },
+        { distance: 10, height: 7 },
+        { distance: 20, height: NaN }
+      ]).rise,
+      4
+    );
   });
 
   test('has no extremes and no grade with no heights, or a single sample', () => {
     const none = profileStats([{ distance: 0, height: NaN }]);
 
     assert.ok(Number.isNaN(none.highest) && Number.isNaN(none.lowest));
+    assert.ok(Number.isNaN(none.rise));
     assert.equal(none.steepestGrade, 0);
     assert.equal(profileStats([{ distance: 3, height: 2 }]).length, 0);
   });

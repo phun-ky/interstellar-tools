@@ -79,6 +79,36 @@ describe('sunInSky', () => {
     );
   });
 
+  test('is straight down opposite the subsolar point, where rounding once gave NaN', () => {
+    // Each of these put the sine of the elevation just past -1
+    for (const latitude of [2.5, 5.5, 8, 12, 15.25]) {
+      for (const sign of [1, -1]) {
+        const sky = sunInSky(
+          point(sign * latitude, 180),
+          point(-sign * latitude, 0)
+        );
+
+        close(sky.elevation, -90, 1e-6);
+      }
+    }
+
+    fc.assert(
+      fc.property(
+        fc.double({ min: -30, max: 30, noNaN: true }),
+        fc.double({ min: -360, max: 360, noNaN: true }),
+        (latitude, longitude) => {
+          const sky = sunInSky(
+            point(latitude, longitude + 180),
+            point(-latitude, longitude)
+          );
+
+          assert.ok(!Number.isNaN(sky.elevation));
+          close(sky.elevation, -90, 1e-6);
+        }
+      )
+    );
+  });
+
   test('puts the Sun due south, 78.4° up, at Meteor Crater’s solar noon on the June solstice', () => {
     // 90° − (35.03° − 23.44°)
     const sky = sunOver(
