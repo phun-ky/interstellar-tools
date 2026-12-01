@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.13.8](https://github.com/phun-ky/interstellar-tools/compare/%40interstellar-tools%2Ftracking%400.13.7...%40interstellar-tools%2Ftracking%400.13.8) (2026-12-01)
+
+### Tasks
+
+* 🤖 @interstellar-tools/maps@0.14.0 ([52be3aa](https://github.com/phun-ky/interstellar-tools/commit/52be3aaf5f59b31015cf21fbf0e66fc08dd46dbe))
+
 ## [0.13.7](https://github.com/phun-ky/interstellar-tools/compare/%40interstellar-tools%2Ftracking%400.13.6...%40interstellar-tools%2Ftracking%400.13.7) (2026-11-29)
 
 ### Tasks
