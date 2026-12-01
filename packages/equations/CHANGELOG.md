@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.3.1](https://github.com/phun-ky/interstellar-tools/compare/%40interstellar-tools%2Fequations%402.3.0...%40interstellar-tools%2Fequations%402.3.1) (2026-12-01)
+
+### Documentation
+
+* guide and tutorial steps for line of sight, shadows, profiles and the Sun ([6e79a89](https://github.com/phun-ky/interstellar-tools/commit/6e79a899d41d77c9fbb3b66474114893c0763b79)), references [#467](https://github.com/phun-ky/interstellar-tools/issues/467)
+
+### Bug
+
+* **deps:** drop glob-bin, which pins a vulnerable glob (GHSA-qxr8-q827-836c) ([c1c20b5](https://github.com/phun-ky/interstellar-tools/commit/c1c20b583adb4d644b8b0ea8cea3f0ed15db7661))
+
 ## [2.3.0](https://github.com/phun-ky/interstellar-tools/compare/%40interstellar-tools%2Fequations%402.2.4...%40interstellar-tools%2Fequations%402.3.0) (2026-12-01)
 
 ### Feature
