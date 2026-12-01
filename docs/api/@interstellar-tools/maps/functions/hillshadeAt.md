@@ -13,7 +13,7 @@ function hillshadeAt(
 ```
 
 Defined in:
-[terrain/hillshade.ts:93](https://github.com/phun-ky/interstellar-tools/blob/main/packages/maps/src/terrain/hillshade.ts#L93)
+[terrain/hillshade.ts:81](https://github.com/phun-ky/interstellar-tools/blob/main/packages/maps/src/terrain/hillshade.ts#L81)
 
 Compute the **hillshade** of a patch of terrain: how brightly the Sun lights it,
 from its slope and aspect.
@@ -46,8 +46,9 @@ Where:
 - The Sun's azimuth uses the same convention as the aspect, so a slope faces the
   Sun when $\psi = A$.
 - Only the patch's own orientation counts: it doesn't know about shadows cast by
-  other terrain, such as a crater's rim. A slope can be lit while the Sun is
-  below the horizon, if it faces it steeply enough.
+  other terrain, such as a crater's rim: [sunlitGrid](sunlitGrid.md) finds
+  those. A slope can be lit while the Sun is below the horizon, if it faces it
+  steeply enough.
 - Level ground has no aspect: with `slope` 0, `aspect` is ignored and may be
   `NaN`. A `NaN` slope, from the edge of a grid or a missing cell, gives `NaN`.
 

@@ -12,7 +12,7 @@ function hillshadeGrid(
 ```
 
 Defined in:
-[terrain/hillshade.ts:140](https://github.com/phun-ky/interstellar-tools/blob/main/packages/maps/src/terrain/hillshade.ts#L140)
+[terrain/hillshade.ts:128](https://github.com/phun-ky/interstellar-tools/blob/main/packages/maps/src/terrain/hillshade.ts#L128)
 
 Compute the **hillshade** of every cell of an elevation grid, as a new grid of
 brightness in \[0, 1].

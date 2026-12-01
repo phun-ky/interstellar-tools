@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.3.0](https://github.com/phun-ky/interstellar-tools/compare/%40interstellar-tools%2Fequations%402.2.4...%40interstellar-tools%2Fequations%402.3.0) (2026-12-01)
+
+### Feature
+
+* **equations:** add sunInSky, the Sun's elevation and azimuth at a place ([88315ca](https://github.com/phun-ky/interstellar-tools/commit/88315ca368717cabd010506d7f86f16b25639daf)), references [#467](https://github.com/phun-ky/interstellar-tools/issues/467)
+
+### Bug
+
+* correct sunInSky opposite the Sun and the viewshed beside gaps ([f6c3397](https://github.com/phun-ky/interstellar-tools/commit/f6c3397f093117b1419f6e1ecc082e60251a162f)), references [#467](https://github.com/phun-ky/interstellar-tools/issues/467)
+
 ## [2.2.4](https://github.com/phun-ky/interstellar-tools/compare/%40interstellar-tools%2Fequations%402.2.3...%40interstellar-tools%2Fequations%402.2.4) (2026-11-28)
 
 ### Bug
