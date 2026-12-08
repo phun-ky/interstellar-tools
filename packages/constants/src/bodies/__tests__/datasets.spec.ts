@@ -2315,9 +2315,11 @@ describe('star observations', () => {
         /^(Hipparcos|Gaia DR[34]|SIMBAD)$/,
         id
       );
+
       // A Gaia value needs that release's source ID: DR4 renumbers some stars
       if (parallax!.source!.catalog === 'Gaia DR4')
         assert.ok(observations!.identifiers!.gaiaDr4, id);
+
       if (parallax!.source!.catalog === 'Gaia DR3')
         assert.ok(observations!.identifiers!.gaiaDr3, id);
     }
