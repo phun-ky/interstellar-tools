@@ -17,6 +17,11 @@ const GAIA_DR3: ObservationSourceInterface = {
   catalog: 'Gaia DR3',
   reference: '2023A&A...674A...1G'
 };
+// Gaia DR4's parallaxes are corrected by their tentative_parallax_bias
+const GAIA_DR4: ObservationSourceInterface = {
+  catalog: 'Gaia DR4',
+  reference: '2026arXiv261206191G'
+};
 // SIMBAD's value for a star, from the paper it cites
 const simbad = (
   identifier: string,
@@ -33,7 +38,20 @@ const J2000: EpochInterface = { jd: 2451545, timeScale: 'TT' };
  * Where each star **is on the sky**, keyed by star id: its catalogue
  * identifiers, its ICRS position at J2000, parallax, proper motion and radial
  * velocity, its V magnitude, and its letter within its system. Given for every
- * star but the Sun and the S-stars, from SIMBAD, Hipparcos and Gaia DR3.
+ * star but the Sun and the S-stars, from SIMBAD, Hipparcos, Gaia DR3 and
+ * Gaia DR4.
+ *
+ * ::: info Notes
+ *
+ * - Gaia DR4's parallaxes are corrected by the catalogue's
+ *   `tentative_parallax_bias` (median −46 µas), and their error bars are the
+ *   catalogue's, which DR4's validation finds 3–30 % too small.
+ * - `epoch` is the epoch of `direction` only: SIMBAD's J2000 positions, for
+ *   every star. Parallaxes and proper motions are at their catalogue's epoch,
+ *   J2017.5 for Gaia DR4, J2016.0 for Gaia DR3 and J1991.25 for Hipparcos.
+ * - Sirius B keeps Gaia DR3's values: DR4 flags its astrometry as unreliable.
+ *
+ * :::
  *
  * Kept apart from {@link STARS}, so an app loads these only when it needs
  * them. {@link withObservations} puts them on the stars.
@@ -41,7 +59,7 @@ const J2000: EpochInterface = { jd: 2451545, timeScale: 'TT' };
  * @group Observations
  * @example
  * ```ts
- * STAR_ASTROMETRY['proxima-centauri'].astrometry?.parallax?.value; // 768.0665, in mas
+ * STAR_ASTROMETRY['proxima-centauri'].astrometry?.parallax?.value; // 768.0851, in mas
  * ```
  */
 export const STAR_ASTROMETRY: ByBodyIdType<StarAstrometryType> = {
@@ -314,6 +332,7 @@ export const STAR_ASTROMETRY: ByBodyIdType<StarAstrometryType> = {
     identifiers: {
       hip: 70890,
       gaiaDr3: '5853498713190525696',
+      gaiaDr4: '5853498713190525696',
       catalogs: { GJ: '551' },
       aliases: ['α Cen C', 'V645 Cen']
     },
@@ -324,19 +343,19 @@ export const STAR_ASTROMETRY: ByBodyIdType<StarAstrometryType> = {
       },
       epoch: J2000,
       parallax: {
-        value: 768.0665,
+        value: 768.0851,
         unit: 'mas',
-        uncertainty: sigma(0.0499),
-        source: GAIA_DR3
+        uncertainty: sigma(0.0102),
+        source: GAIA_DR4
       },
       properMotion: {
-        rightAscension: -3781.741,
-        declination: 769.465,
+        rightAscension: -3781.865,
+        declination: 769.618,
         uncertainty: {
-          rightAscension: sigma(0.031),
-          declination: sigma(0.051)
+          rightAscension: sigma(0.0034),
+          declination: sigma(0.0046)
         },
-        source: GAIA_DR3
+        source: GAIA_DR4
       },
       radialVelocity: {
         value: -20.578199,
@@ -649,6 +668,7 @@ export const STAR_ASTROMETRY: ByBodyIdType<StarAstrometryType> = {
     identifiers: {
       hip: 87937,
       gaiaDr3: '4472832130942575872',
+      gaiaDr4: '4472832822427129472',
       catalogs: { GJ: '699' },
       aliases: ['V2500 Oph']
     },
@@ -659,19 +679,19 @@ export const STAR_ASTROMETRY: ByBodyIdType<StarAstrometryType> = {
       },
       epoch: J2000,
       parallax: {
-        value: 546.9759,
+        value: 546.99,
         unit: 'mas',
-        uncertainty: sigma(0.0401),
-        source: GAIA_DR3
+        uncertainty: sigma(0.0163),
+        source: GAIA_DR4
       },
       properMotion: {
-        rightAscension: -801.551,
-        declination: 10362.394,
+        rightAscension: -801.657,
+        declination: 10364.292,
         uncertainty: {
-          rightAscension: sigma(0.032),
-          declination: sigma(0.036)
+          rightAscension: sigma(0.0093),
+          declination: sigma(0.0087)
         },
-        source: GAIA_DR3
+        source: GAIA_DR4
       },
       radialVelocity: {
         value: -110.11,
@@ -691,6 +711,7 @@ export const STAR_ASTROMETRY: ByBodyIdType<StarAstrometryType> = {
   'trappist-1a': {
     identifiers: {
       gaiaDr3: '2635476908753563008',
+      gaiaDr4: '2635476908753563008',
       catalogs: { '2MASS': 'J23062928-0502285' }
     },
     astrometry: {
@@ -700,19 +721,19 @@ export const STAR_ASTROMETRY: ByBodyIdType<StarAstrometryType> = {
       },
       epoch: J2000,
       parallax: {
-        value: 80.2123,
+        value: 80.2623,
         unit: 'mas',
-        uncertainty: sigma(0.0716),
-        source: GAIA_DR3
+        uncertainty: sigma(0.0325),
+        source: GAIA_DR4
       },
       properMotion: {
-        rightAscension: 930.788,
-        declination: -479.038,
+        rightAscension: 930.881,
+        declination: -478.993,
         uncertainty: {
-          rightAscension: sigma(0.087),
-          declination: sigma(0.07)
+          rightAscension: sigma(0.0185),
+          declination: sigma(0.0132)
         },
-        source: GAIA_DR3
+        source: GAIA_DR4
       },
       radialVelocity: {
         value: -52.003101,

@@ -28,9 +28,10 @@ import { DegreesType, Radians, StarsType } from '@interstellar-tools/types';
  * - `observations.spectralClassification` is each star's `type` split into its parts.
  * - `observations.identifiers`, `astrometry` and `apparentMagnitudes` are given for every star but
  *   the Sun and the S-stars, as SIMBAD has them: the ICRS position at J2000, and the parallax and
- *   proper motion from the Hipparcos new reduction (van Leeuwen 2007), or from Gaia DR3 for
- *   Sirius B, Proxima Centauri, Barnard's Star and TRAPPIST-1. α Centauri's parallax is Pourbaix
- *   et al.'s (1997), and the radial velocities and V magnitudes credit the paper each is from.
+ *   proper motion from the Hipparcos new reduction (van Leeuwen 2007), from Gaia DR3 for Sirius B,
+ *   or from Gaia DR4 for Proxima Centauri, Barnard's Star and TRAPPIST-1. α Centauri's parallax
+ *   is Pourbaix et al.'s (1997), and the radial velocities and V magnitudes credit the paper each
+ *   is from.
  *   SIMBAD lists Spica as one star, so Spica A carries the pair's values.
  * - `observations.effectiveTemperature`, `luminosity` (L☉), `logSurfaceGravity` and `metallicity`
  *   ([Fe/H]) are from the papers each credits, chosen to agree with the star's `mass` and
@@ -482,7 +483,7 @@ export const STARS: StarsType = [
     type: 'M4V', // Red Dwarf, the fastest-moving star in our sky
     category: 'star',
     parent: 'milky-way',
-    // 546.98 mas (Gaia DR3)
+    // 546.99 mas (Gaia DR4)
     orbit: {
       a: { value: 27000.00065846979, unit: 'ly' },
       e: 0.07,

@@ -2275,7 +2275,7 @@ describe('star observations', () => {
   });
 
   test('give every star but the Sun and the S-stars SIMBAD’s identifiers, unique', () => {
-    for (const field of ['hip', 'hd', 'gaiaDr3'] as const)
+    for (const field of ['hip', 'hd', 'gaiaDr3', 'gaiaDr4'] as const)
       assertUnique(
         field,
         MEASURED.flatMap(({ observations }) =>
@@ -2312,9 +2312,16 @@ describe('star observations', () => {
       assert.ok(properMotion!.uncertainty!.declination.plus > 0, id);
       assert.match(
         parallax!.source!.catalog,
-        /^(Hipparcos|Gaia DR3|SIMBAD)$/,
+        /^(Hipparcos|Gaia DR[34]|SIMBAD)$/,
         id
       );
+
+      // A Gaia value needs that release's source ID: DR4 renumbers some stars
+      if (parallax!.source!.catalog === 'Gaia DR4')
+        assert.ok(observations!.identifiers!.gaiaDr4, id);
+
+      if (parallax!.source!.catalog === 'Gaia DR3')
+        assert.ok(observations!.identifiers!.gaiaDr3, id);
     }
   });
 
@@ -2332,12 +2339,12 @@ describe('star observations', () => {
       'proxima-centauri'
     );
     assert.equal(by(motion), 'barnards-star');
-    // 10.39″ a year
+    // 10.40″ a year at Gaia DR4's epoch, J2017.5
     assert.equal(
       (
         motion(MEASURED.find(({ id }) => id === 'barnards-star')!) / 1000
       ).toFixed(2),
-      '10.39'
+      '10.40'
     );
   });
   test('give the Sun the IAU’s nominal temperature, luminosity and gravity', () => {
