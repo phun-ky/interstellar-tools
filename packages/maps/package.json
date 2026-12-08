@@ -71,7 +71,7 @@
   "devDependencies": {
     "@interstellar-tools/constants": "^3.0.0",
     "@types/node": "^24.19.2",
-    "fast-check": "4.10.2",
+    "fast-check": "4.11.0",
     "prettier": "^3.10.1",
     "typescript": "^6.0.3"
   },
