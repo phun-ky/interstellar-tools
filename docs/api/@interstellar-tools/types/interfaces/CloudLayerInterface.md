@@ -4,7 +4,7 @@ CloudLayerInterface
 # Interface: CloudLayerInterface
 
 Defined in:
-[observations.ts:430](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L430)
+[observations.ts:433](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L433)
 
 An observed **cloud or haze layer**.
 
@@ -17,7 +17,7 @@ basePressure?: ObservedType<PressureInterface>;
 ```
 
 Defined in:
-[observations.ts:436](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L436)
+[observations.ts:439](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L439)
 
 The pressure at its base.
 
@@ -30,7 +30,7 @@ composition?: string;
 ```
 
 Defined in:
-[observations.ts:432](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L432)
+[observations.ts:435](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L435)
 
 What it's made of, such as `'NH3 ice'` or `'H2SO4'`.
 
@@ -43,7 +43,7 @@ coverage?: ObservedType<FractionInterface>;
 ```
 
 Defined in:
-[observations.ts:438](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L438)
+[observations.ts:441](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L441)
 
 The share of the globe it covers.
 
@@ -56,6 +56,6 @@ topPressure?: ObservedType<PressureInterface>;
 ```
 
 Defined in:
-[observations.ts:434](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L434)
+[observations.ts:437](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L437)
 
 The pressure at its top.

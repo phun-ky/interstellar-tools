@@ -4,7 +4,7 @@ SurfaceObservationsInterface
 # Interface: SurfaceObservationsInterface
 
 Defined in:
-[observations.ts:489](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L489)
+[observations.ts:492](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L492)
 
 What a solid **surface** is made of, and looks like.
 
@@ -17,7 +17,7 @@ age?: ObservedType<TemporalInterface>;
 ```
 
 Defined in:
-[observations.ts:497](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L497)
+[observations.ts:500](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L500)
 
 Its age, from crater counts.
 
@@ -30,7 +30,7 @@ features?: string[];
 ```
 
 Defined in:
-[observations.ts:495](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L495)
+[observations.ts:498](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L498)
 
 Such as `['impact craters', 'cryovolcanism', 'tholins']`.
 
@@ -46,14 +46,14 @@ liquids?: {
 ```
 
 Defined in:
-[observations.ts:493](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L493)
+[observations.ts:496](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L496)
 
 Liquids on the surface, such as water on Earth or methane on Titan.
 
 | Name        | Type                                                                                           | Defined in                                                                                                             |
 | ----------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `coverage?` | [`ObservedType`](../type-aliases/ObservedType.md)<[`FractionInterface`](FractionInterface.md)> | [observations.ts:493](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L493) |
-| `substance` | `string`                                                                                       | [observations.ts:493](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L493) |
+| `coverage?` | [`ObservedType`](../type-aliases/ObservedType.md)<[`FractionInterface`](FractionInterface.md)> | [observations.ts:496](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L496) |
+| `substance` | `string`                                                                                       | [observations.ts:496](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L496) |
 
 ---
 
@@ -64,6 +64,6 @@ materials?: SpeciesAbundanceInterface[];
 ```
 
 Defined in:
-[observations.ts:491](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L491)
+[observations.ts:494](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L494)
 
 Materials found by spectroscopy or on the spot.

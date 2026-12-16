@@ -4,7 +4,7 @@ ThermalObservationsInterface
 # Interface: ThermalObservationsInterface
 
 Defined in:
-[observations.ts:388](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L388)
+[observations.ts:391](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L391)
 
 Measured **temperatures** and heat.
 
@@ -17,7 +17,7 @@ daysideTemperature?: ObservedType<TemperatureInterface>;
 ```
 
 Defined in:
-[observations.ts:398](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L398)
+[observations.ts:401](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L401)
 
 An exoplanet's dayside brightness temperature, from its secondary eclipse.
 
@@ -30,7 +30,7 @@ energyBalance?: ObservedType<DimensionlessInterface>;
 ```
 
 Defined in:
-[observations.ts:402](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L402)
+[observations.ts:405](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L405)
 
 Emitted over absorbed power: above 1, the body has heat of its own.
 
@@ -43,7 +43,7 @@ equilibriumTemperature?: ObservedType<TemperatureInterface>;
 ```
 
 Defined in:
-[observations.ts:390](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L390)
+[observations.ts:393](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L393)
 
 The blackbody equilibrium temperature.
 
@@ -56,7 +56,7 @@ heatFlow?: ObservedType<IrradianceInterface>;
 ```
 
 Defined in:
-[observations.ts:404](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L404)
+[observations.ts:407](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L407)
 
 Internal or tidal heat flowing out through the surface.
 
@@ -69,7 +69,7 @@ nightsideTemperature?: ObservedType<TemperatureInterface>;
 ```
 
 Defined in:
-[observations.ts:400](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L400)
+[observations.ts:403](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L403)
 
 An exoplanet's nightside brightness temperature, from its phase curve.
 
@@ -82,7 +82,7 @@ oneBarTemperature?: ObservedType<TemperatureInterface>;
 ```
 
 Defined in:
-[observations.ts:396](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L396)
+[observations.ts:399](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L399)
 
 A giant planet's temperature at the 1-bar level.
 
@@ -97,7 +97,7 @@ surfaceTemperature?:
 ```
 
 Defined in:
-[observations.ts:392](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L392)
+[observations.ts:395](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L395)
 
 A solid body's surface temperature, or its range.
 
@@ -110,6 +110,6 @@ thermalInertia?: ObservedType<ThermalInertiaInterface>;
 ```
 
 Defined in:
-[observations.ts:406](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L406)
+[observations.ts:409](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L409)
 
 The surface's thermal inertia.

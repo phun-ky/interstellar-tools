@@ -4,7 +4,7 @@ ObservationSourceInterface
 # Interface: ObservationSourceInterface
 
 Defined in:
-[observations.ts:92](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L92)
+[observations.ts:93](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L93)
 
 Where a value **came from**.
 
@@ -26,7 +26,7 @@ catalog: ObservationCatalogType;
 ```
 
 Defined in:
-[observations.ts:94](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L94)
+[observations.ts:95](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L95)
 
 The catalogue or archive the value was taken from.
 
@@ -39,7 +39,7 @@ reference?: string;
 ```
 
 Defined in:
-[observations.ts:96](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L96)
+[observations.ts:97](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L97)
 
 The DOI or ADS bibcode of the paper behind the value.
 
@@ -52,7 +52,7 @@ retrievedAt?: Date;
 ```
 
 Defined in:
-[observations.ts:100](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L100)
+[observations.ts:101](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L101)
 
 When the value was taken from the catalogue.
 
@@ -65,6 +65,6 @@ url?: string;
 ```
 
 Defined in:
-[observations.ts:98](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L98)
+[observations.ts:99](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L99)
 
 The page the value was read from.

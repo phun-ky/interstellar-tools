@@ -4,7 +4,7 @@ RingGapInterface
 # Interface: RingGapInterface
 
 Defined in:
-[observations.ts:527](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L527)
+[observations.ts:530](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L530)
 
 A named **gap** in a ring system, such as the Cassini Division.
 
@@ -17,7 +17,7 @@ innerRadius: ObservedType<DistanceInterface>;
 ```
 
 Defined in:
-[observations.ts:531](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L531)
+[observations.ts:534](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L534)
 
 Its inner edge, from the planet's centre.
 
@@ -30,7 +30,7 @@ name: string;
 ```
 
 Defined in:
-[observations.ts:529](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L529)
+[observations.ts:532](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L532)
 
 Its name.
 
@@ -43,7 +43,7 @@ normalOpticalDepth?: ObservedType<DimensionlessInterface>;
 ```
 
 Defined in:
-[observations.ts:535](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L535)
+[observations.ts:538](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L538)
 
 Its normal optical depth, τ: low, but rarely 0.
 
@@ -56,6 +56,6 @@ outerRadius: ObservedType<DistanceInterface>;
 ```
 
 Defined in:
-[observations.ts:533](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L533)
+[observations.ts:536](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L536)
 
 Its outer edge, from the planet's centre.

@@ -4,7 +4,7 @@ ObservedRangeInterface
 # Interface: ObservedRangeInterface\<T _extends_ [`ValueInterface`](ValueInterface.md)>
 
 Defined in:
-[observations.ts:183](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L183)
+[observations.ts:184](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L184)
 
 A quantity given as a **range**, such as a surface's day and night temperatures.
 
@@ -23,7 +23,7 @@ max: ObservedType<T>;
 ```
 
 Defined in:
-[observations.ts:187](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L187)
+[observations.ts:188](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L188)
 
 The highest value.
 
@@ -36,7 +36,7 @@ mean?: ObservedType<T>;
 ```
 
 Defined in:
-[observations.ts:189](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L189)
+[observations.ts:190](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L190)
 
 The mean, where one is given.
 
@@ -49,6 +49,6 @@ min: ObservedType<T>;
 ```
 
 Defined in:
-[observations.ts:185](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L185)
+[observations.ts:186](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L186)
 
 The lowest value.

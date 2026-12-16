@@ -4,7 +4,7 @@ SizeObservationsInterface
 # Interface: SizeObservationsInterface
 
 Defined in:
-[observations.ts:342](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L342)
+[observations.ts:345](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L345)
 
 Measured **size and shape**, with uncertainties. The body's `radius` and
 `ellipsoid` stay the values the equations use.
@@ -18,7 +18,7 @@ effectiveDiameter?: ObservedType<DistanceInterface>;
 ```
 
 Defined in:
-[observations.ts:346](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L346)
+[observations.ts:349](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L349)
 
 The volume-equivalent diameter, as small bodies are usually given.
 
@@ -31,7 +31,7 @@ flattening?: ObservedType<DimensionlessInterface>;
 ```
 
 Defined in:
-[observations.ts:354](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L354)
+[observations.ts:357](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L357)
 
 The flattening, $(a - c) / a$.
 
@@ -44,7 +44,7 @@ meanRadius?: ObservedType<DistanceInterface>;
 ```
 
 Defined in:
-[observations.ts:344](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L344)
+[observations.ts:347](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L347)
 
 The mean radius, with its uncertainty and method.
 
@@ -57,7 +57,7 @@ shapeModel?: string;
 ```
 
 Defined in:
-[observations.ts:356](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L356)
+[observations.ts:359](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L359)
 
 The shape model, such as a PDS or DAMIT model ID.
 
@@ -70,6 +70,6 @@ triaxialRadii?: readonly [ObservedType<DistanceInterface>, ObservedType<Distance
 ```
 
 Defined in:
-[observations.ts:348](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L348)
+[observations.ts:351](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L351)
 
 The triaxial semi-axes, a ≥ b ≥ c.

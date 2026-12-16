@@ -34,7 +34,7 @@ atmosphere?: PlanetaryAtmosphereInterface;
 ```
 
 Defined in:
-[observations.ts:673](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L673)
+[observations.ts:676](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L676)
 
 Its atmosphere.
 
@@ -51,7 +51,7 @@ discovery?: DiscoveryInterface;
 ```
 
 Defined in:
-[observations.ts:659](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L659)
+[observations.ts:662](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L662)
 
 How it was discovered.
 
@@ -81,7 +81,7 @@ identifiers?: IdentifiersInterface;
 ```
 
 Defined in:
-[observations.ts:657](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L657)
+[observations.ts:660](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L660)
 
 Catalogue identifiers.
 
@@ -111,7 +111,7 @@ magnetosphere?: MagnetosphereInterface;
 ```
 
 Defined in:
-[observations.ts:677](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L677)
+[observations.ts:680](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L680)
 
 Its magnetic field.
 
@@ -128,7 +128,7 @@ massProperties?: MassPropertiesInterface;
 ```
 
 Defined in:
-[observations.ts:667](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L667)
+[observations.ts:670](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L670)
 
 Its measured mass and gravity.
 
@@ -171,7 +171,7 @@ orbitSolution?: OrbitSolutionInterface;
 ```
 
 Defined in:
-[observations.ts:661](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L661)
+[observations.ts:664](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L664)
 
 How well its orbit is known.
 
@@ -201,7 +201,7 @@ reflectance?: ReflectanceInterface;
 ```
 
 Defined in:
-[observations.ts:669](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L669)
+[observations.ts:672](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L672)
 
 Its brightness and reflectance.
 
@@ -218,7 +218,7 @@ rotation?: RotationObservationsInterface;
 ```
 
 Defined in:
-[observations.ts:663](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L663)
+[observations.ts:666](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L666)
 
 Its measured spin.
 
@@ -235,7 +235,7 @@ size?: SizeObservationsInterface;
 ```
 
 Defined in:
-[observations.ts:665](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L665)
+[observations.ts:668](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L668)
 
 Its measured size and shape.
 
@@ -252,7 +252,7 @@ sources?: ObservationSourceInterface[];
 ```
 
 Defined in:
-[observations.ts:679](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L679)
+[observations.ts:682](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L682)
 
 Sources for the record as a whole.
 
@@ -269,7 +269,7 @@ surface?: SurfaceObservationsInterface;
 ```
 
 Defined in:
-[observations.ts:675](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L675)
+[observations.ts:678](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L678)
 
 Its surface.
 
@@ -299,7 +299,7 @@ thermal?: ThermalObservationsInterface;
 ```
 
 Defined in:
-[observations.ts:671](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L671)
+[observations.ts:674](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L674)
 
 Its temperatures and heat.
 

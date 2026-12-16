@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.2.0](https://github.com/phun-ky/interstellar-tools/compare/%40interstellar-tools%2Ftypes%403.1.3...%40interstellar-tools%2Ftypes%403.2.0) (2026-12-16)
+
+### Feature
+
+* **constants:** take Proxima Centauri, Barnard's Star and TRAPPIST-1 astrometry from Gaia DR4 ([4967af1](https://github.com/phun-ky/interstellar-tools/commit/4967af125b7895ea2c479430708fa0e5617a6ae3)), closes [#475](https://github.com/phun-ky/interstellar-tools/issues/475)
+
 ## [3.1.3](https://github.com/phun-ky/interstellar-tools/compare/%40interstellar-tools%2Ftypes%403.1.2...%40interstellar-tools%2Ftypes%403.1.3) (2026-12-01)
 
 ### Bug

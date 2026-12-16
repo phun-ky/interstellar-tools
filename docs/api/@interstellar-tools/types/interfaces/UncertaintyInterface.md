@@ -4,7 +4,7 @@ UncertaintyInterface
 # Interface: UncertaintyInterface
 
 Defined in:
-[observations.ts:127](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L127)
+[observations.ts:128](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L128)
 
 An **uncertainty**, in the value's own unit. Equal `plus` and `minus` is a
 symmetric ±σ.
@@ -18,7 +18,7 @@ minus: number;
 ```
 
 Defined in:
-[observations.ts:131](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L131)
+[observations.ts:132](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L132)
 
 The lower error bar, as a positive number.
 
@@ -31,7 +31,7 @@ plus: number;
 ```
 
 Defined in:
-[observations.ts:129](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L129)
+[observations.ts:130](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L130)
 
 The upper error bar.
 
@@ -44,6 +44,6 @@ sigma?: 3 | 1 | 2;
 ```
 
 Defined in:
-[observations.ts:133](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L133)
+[observations.ts:134](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L134)
 
 How many σ the interval is wide. Left out, 1σ, 68.3 %.

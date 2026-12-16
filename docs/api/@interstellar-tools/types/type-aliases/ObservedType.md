@@ -9,7 +9,7 @@ type ObservedType<T extends ValueInterface = DimensionlessInterface> = T &
 ```
 
 Defined in:
-[observations.ts:174](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L174)
+[observations.ts:175](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L175)
 
 Any unit-carrying value with **measurement metadata**. A plain value of the same
 kind fits too.

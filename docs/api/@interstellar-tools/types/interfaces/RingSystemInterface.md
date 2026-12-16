@@ -4,7 +4,7 @@ RingSystemInterface
 # Interface: RingSystemInterface
 
 Defined in:
-[observations.ts:555](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L555)
+[observations.ts:558](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L558)
 
 A planet's **ring system**, in its equator's plane.
 
@@ -31,7 +31,7 @@ gaps?: RingGapInterface[];
 ```
 
 Defined in:
-[observations.ts:559](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L559)
+[observations.ts:562](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L562)
 
 Its named gaps.
 
@@ -44,7 +44,7 @@ rings: RingInterface[];
 ```
 
 Defined in:
-[observations.ts:557](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L557)
+[observations.ts:560](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L560)
 
 Its rings, from the inside out.
 
@@ -57,6 +57,6 @@ shepherdIds?: string[];
 ```
 
 Defined in:
-[observations.ts:561](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L561)
+[observations.ts:564](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L564)
 
 Ids of the moons that shepherd or shape it.

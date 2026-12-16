@@ -12,6 +12,7 @@ type ObservationCatalogType =
   | 'IAU WGCCRE'
   | 'NASA Exoplanet Archive'
   | 'Gaia DR3'
+  | 'Gaia DR4'
   | 'Hipparcos'
   | 'SIMBAD'
   | 'NED'

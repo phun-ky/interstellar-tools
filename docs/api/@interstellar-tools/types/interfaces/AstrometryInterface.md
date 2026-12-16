@@ -4,7 +4,7 @@ AstrometryInterface
 # Interface: AstrometryInterface
 
 Defined in:
-[observations.ts:296](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L296)
+[observations.ts:299](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L299)
 
 Where a body outside the Solar System is **on the sky**, and how it moves.
 
@@ -17,7 +17,7 @@ direction: CelestialDirectionInterface;
 ```
 
 Defined in:
-[observations.ts:298](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L298)
+[observations.ts:301](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L301)
 
 The ICRS position.
 
@@ -30,7 +30,7 @@ distance?: ObservedType<DistanceInterface>;
 ```
 
 Defined in:
-[observations.ts:310](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L310)
+[observations.ts:313](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L313)
 
 The distance from the Sun.
 
@@ -43,7 +43,7 @@ epoch?: EpochInterface;
 ```
 
 Defined in:
-[observations.ts:300](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L300)
+[observations.ts:303](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L303)
 
 The epoch of `direction`, such as J2016.0 for Gaia DR3.
 
@@ -56,7 +56,7 @@ galactic?: GalacticDirectionInterface;
 ```
 
 Defined in:
-[observations.ts:302](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L302)
+[observations.ts:305](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L305)
 
 The same position in galactic coordinates.
 
@@ -69,7 +69,7 @@ parallax?: ObservedType<AngleInterface>;
 ```
 
 Defined in:
-[observations.ts:304](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L304)
+[observations.ts:307](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L307)
 
 The trigonometric parallax.
 
@@ -82,7 +82,7 @@ properMotion?: ObservedProperMotionInterface;
 ```
 
 Defined in:
-[observations.ts:306](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L306)
+[observations.ts:309](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L309)
 
 The proper motion, μα\* and μδ.
 
@@ -95,6 +95,6 @@ radialVelocity?: ObservedType<SpeedInterface>;
 ```
 
 Defined in:
-[observations.ts:308](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L308)
+[observations.ts:311](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L311)
 
 The velocity along the line of sight, positive moving away.

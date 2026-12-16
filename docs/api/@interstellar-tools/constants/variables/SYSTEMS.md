@@ -38,7 +38,7 @@ time.
 | solar-system      | Solar System      | planetary | milky-way      | 27000 ly              | 0.07    | 230 Myr      |                  | 1.5707963267948966 | 0 ly      | 0 ly      | 27000 ly              | 20 ly |
 | spica             | Spica             | binary    | milky-way      | 27201.148872795795 ly | 0.006   | 550 Myr      |                  | 1.5616057972952029 | 250 ly    | 250 ly    | 27201.148872795795 ly | 0 ly  |
 | alpha-centauri    | Alpha Centauri    | multiple  | milky-way      | 27000.000353646294 ly | 0.07    | 230 Myr      |                  | 1.570634474946578  | 4.37 ly   | 4.37 ly   | 27000.000353646294 ly | 0 ly  |
-| trappist-1        | TRAPPIST-1        | planetary | milky-way      | 27000.030618468638 ly | 0.07    | 230 Myr      |                  | 1.5692903279334491 | 40.662 ly | 40.662 ly | 27000.030618468638 ly | 0 ly  |
+| trappist-1        | TRAPPIST-1        | planetary | milky-way      | 27000.0305793252 ly   | 0.07    | 230 Myr      |                  | 1.5692912908942294 | 40.636 ly | 40.636 ly | 27000.0305793252 ly   | 0 ly  |
 | sirius            | Sirius            | binary    | milky-way      | 27000.001372178926 ly | 0.07    | 230 Myr      |                  | 1.5704775119908836 | 8.608 ly  | 8.608 ly  | 27000.001372178926 ly | 0 ly  |
 | alpha-centauri-ab | Alpha Centauri AB | binary    | alpha-centauri | 503 au                | 0.5     | 547 kyr      |                  | 3.099566485428788  |           |           |                       |       |
 
@@ -65,21 +65,21 @@ time.
   z: { value: 0, unit: 'ly' }
 },
 {
-  // TRAPPIST-1's star and seven planets; 40.662 ly away (Gaia DR3). Placed like Alpha
+  // TRAPPIST-1's star and seven planets; 40.636 ly away (Gaia DR4). Placed like Alpha
   // Centauri, at its distance along x with the Sun's galactic orbit
   id: 'trappist-1',
   name: 'TRAPPIST-1',
   kind: 'planetary',
   parent: 'milky-way',
   orbit: {
-    a: { value: 27000.030618468638, unit: 'ly' },
+    a: { value: 27000.0305793252, unit: 'ly' },
     e: 0.07,
     period: { value: 230, unit: 'Myr' },
-    angle: 1.5692903279334491 as Radians
+    angle: 1.5692912908942294 as Radians
   },
-  distance: { value: 40.662, unit: 'ly' },
-  x: { value: 40.662, unit: 'ly' },
-  y: { value: 27000.030618468638, unit: 'ly' },
+  distance: { value: 40.636, unit: 'ly' },
+  x: { value: 40.636, unit: 'ly' },
+  y: { value: 27000.0305793252, unit: 'ly' },
   z: { value: 0, unit: 'ly' }
 },
 {

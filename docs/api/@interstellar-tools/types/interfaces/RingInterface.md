@@ -4,7 +4,7 @@ RingInterface
 # Interface: RingInterface
 
 Defined in:
-[observations.ts:505](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L505)
+[observations.ts:508](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L508)
 
 One **ring** of a planet.
 
@@ -17,7 +17,7 @@ composition?: string;
 ```
 
 Defined in:
-[observations.ts:519](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L519)
+[observations.ts:522](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L522)
 
 Such as `'water ice'` or `'dark carbonaceous dust'`.
 
@@ -30,7 +30,7 @@ geometricAlbedo?: ObservedType<DimensionlessInterface>;
 ```
 
 Defined in:
-[observations.ts:515](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L515)
+[observations.ts:518](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L518)
 
 The geometric albedo of its particles.
 
@@ -43,7 +43,7 @@ innerRadius: ObservedType<DistanceInterface>;
 ```
 
 Defined in:
-[observations.ts:509](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L509)
+[observations.ts:512](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L512)
 
 Its inner edge, from the planet's centre.
 
@@ -56,7 +56,7 @@ name: string;
 ```
 
 Defined in:
-[observations.ts:507](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L507)
+[observations.ts:510](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L510)
 
 Its name, such as `'A'` or `'ε'`.
 
@@ -69,7 +69,7 @@ normalOpticalDepth?: ObservedType<DimensionlessInterface>;
 ```
 
 Defined in:
-[observations.ts:513](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L513)
+[observations.ts:516](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L516)
 
 Its normal optical depth, τ.
 
@@ -82,7 +82,7 @@ outerRadius: ObservedType<DistanceInterface>;
 ```
 
 Defined in:
-[observations.ts:511](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L511)
+[observations.ts:514](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L514)
 
 Its outer edge, from the planet's centre.
 
@@ -95,6 +95,6 @@ thickness?: ObservedType<DistanceInterface>;
 ```
 
 Defined in:
-[observations.ts:517](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L517)
+[observations.ts:520](https://github.com/phun-ky/interstellar-tools/blob/main/packages/types/src/observations.ts#L520)
 
 How thick it is.
