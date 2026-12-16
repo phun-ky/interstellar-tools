@@ -50,10 +50,11 @@ copyright. They're compiled from public references, credited here:
 - **Star identifiers, positions and motions:** from
   [SIMBAD](https://simbad.cds.unistra.fr/simbad/) (Wenger et al. 2000, A&AS 143,
   9), with the parallaxes and proper motions of the Hipparcos new reduction (van
-  Leeuwen 2007, A&A 474, 653) and of
+  Leeuwen 2007, A&A 474, 653), of
   [Gaia DR3](https://www.cosmos.esa.int/web/gaia/dr3) (Gaia Collaboration,
-  Vallenari et al. 2023, A&A 674, A1), and the radial velocities, V magnitudes
-  and α Centauri's parallax from the papers SIMBAD cites for each.
+  Vallenari et al. 2023, A&A 674, A1) and of Gaia DR4 (Gaia Collaboration, Brown
+  et al. 2026, arXiv:2612.06191), and the radial velocities, V magnitudes and α
+  Centauri's parallax from the papers SIMBAD cites for each.
 - **Star temperatures, luminosities, gravities and metallicities:** the IAU's
   nominal solar values (Prša et al. 2016, AJ 152, 41); Yoon et al. 2010 for
   Vega; Peterson et al. 2006 for Altair; Schiller & Przybilla 2008 for Deneb;
@@ -226,12 +227,12 @@ copyright. They're compiled from public references, credited here:
   and radius from Moravveji et al. (2012, ApJ 747, 108); Canopus's from
   Domiciano de Souza et al. (2021, A&A 654, A19); Barnard's Star's from
   Schweitzer et al. (2019, A&A 625, A68). Parallaxes from the Hipparcos new
-  reduction (van Leeuwen 2007, A&A 474, 653) and Gaia DR3 (Vallenari et al.
-  2023, A&A 674, A1).
+  reduction (van Leeuwen 2007, A&A 474, 653), Gaia DR3 (Vallenari et al. 2023,
+  A&A 674, A1) and Gaia DR4 (Brown et al. 2026, arXiv:2612.06191).
 - **TRAPPIST-1:** the planets' orbits, inclinations, radii and masses, and the
   star's mass and radius, from Agol et al. (2021, PSJ 2, 1); the planets' mean
   periods and transit times from Ducrot et al. (2020, A&A 640, A112); the star's
-  distance from Gaia DR3.
+  distance from Gaia DR4.
 - **Rotation of the Sun, stars, asteroids and comets:**
   - **The Sun:** the IAU's rotation rate (Archinal et al. 2018), and its
     equatorial and polar periods from the differential rotation of Snodgrass and

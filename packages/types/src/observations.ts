@@ -70,6 +70,7 @@ export type ObservationCatalogType =
   | 'IAU WGCCRE'
   | 'NASA Exoplanet Archive'
   | 'Gaia DR3'
+  | 'Gaia DR4'
   | 'Hipparcos'
   | 'SIMBAD'
   | 'NED'
@@ -203,6 +204,8 @@ export interface IdentifiersInterface {
   minorPlanetNumber?: number;
   /** The Gaia DR3 source ID. */
   gaiaDr3?: string;
+  /** The Gaia DR4 source ID, which can differ from the DR3 one. */
+  gaiaDr4?: string;
   /** The Hipparcos catalogue number. */
   hip?: number;
   /** The Henry Draper catalogue number. */
