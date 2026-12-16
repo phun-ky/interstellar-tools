@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.1.0](https://github.com/phun-ky/interstellar-tools/compare/%40interstellar-tools%2Fconstants%403.0.5...%40interstellar-tools%2Fconstants%403.1.0) (2026-12-16)
+
+### Feature
+
+* **constants:** take Proxima Centauri, Barnard's Star and TRAPPIST-1 astrometry from Gaia DR4 ([4967af1](https://github.com/phun-ky/interstellar-tools/commit/4967af125b7895ea2c479430708fa0e5617a6ae3)), closes [#475](https://github.com/phun-ky/interstellar-tools/issues/475)
+
+### Markup, white-space, formatting, missing semi-colons...
+
+* **constants:** add the blank lines lint wants around the Gaia identifier checks ([8ff2688](https://github.com/phun-ky/interstellar-tools/commit/8ff26887a16e332d909aa5f3f8d2e72190be3f88))
+
 ## [3.0.5](https://github.com/phun-ky/interstellar-tools/compare/%40interstellar-tools%2Fconstants%403.0.4...%40interstellar-tools%2Fconstants%403.0.5) (2026-12-01)
 
 ### Documentation
