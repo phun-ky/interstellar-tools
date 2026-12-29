@@ -116,8 +116,8 @@
     "@interstellar-tools/types": "^3.0.0"
   },
   "devDependencies": {
-    "@types/node": "^24.19.4",
-    "prettier": "^3.10.2",
+    "@types/node": "^24.19.5",
+    "prettier": "^3.10.3",
     "typescript": "^6.0.3"
   },
   "engines": {
